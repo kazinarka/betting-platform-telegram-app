@@ -32,7 +32,7 @@ export const FriendsPage = () => {
                     </div>
                     {friends.length !== 0 ? 
                         <div className="friends__list">
-                            {friends.map((item, index) => (
+                            {friends.map((_, index) => (
                                 <div className="friendsCard" key={index}>
                                     <div className="circle"></div>
                                     <div className="friendsCard-info">

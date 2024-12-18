@@ -2,7 +2,7 @@ import { Page } from "@/components/Page";
 import "./style.scss";
 import { Typography } from "@/shared/ui/typography";
 import { Card } from "@/shared/ui/card";
-import { Button } from "@/shared/ui/button";
+
 export const WalletPage = () => {
     return (
         <Page>
