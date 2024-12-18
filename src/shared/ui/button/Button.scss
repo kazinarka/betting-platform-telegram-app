@@ -1,0 +1,25 @@
+.button {
+  outline: none;
+  border: none;
+  &--primary {
+    color: #fff;
+    font-size: 16px;
+    line-height: 16px;
+    letter-spacing: 2%;
+    font-weight: 600;
+    padding: 16px 0;
+    border-radius: 40px;
+  }
+
+  &--secondary {
+
+  }
+
+  &--tertiary {
+   
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+  }
+}

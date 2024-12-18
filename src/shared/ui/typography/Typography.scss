@@ -1,0 +1,43 @@
+.typography {
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    &--h1 {
+        font-size: 40px;
+        font-weight: 700;
+    }
+
+    &--h2 {
+        font-size: 32px;
+        font-weight: bold;
+    }
+
+    &--h3 {
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    &--h4 {
+    }
+
+    &--h5 {
+        
+    }
+
+    &--p {
+        color: #E1E1E1;
+        font-size: 16px;
+    }
+
+    &--ul {
+        li {
+        }
+    }
+
+    &--ol {
+        li {
+        }
+    }
+    &--b {
+    }
+}

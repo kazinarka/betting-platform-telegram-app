@@ -1,0 +1,38 @@
+.authPage {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    h1 {
+        text-align: center;
+    }
+    p {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+    form {
+        background: rgba(101, 79, 79, 0.31);
+        border-radius: 30px;
+        padding: 11px 9px 23px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    &__btns {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        position: absolute;
+        bottom: 51px;
+        left: 23px;
+        width: calc(100% - 46px);
+        button {
+            width: 100%;
+            &:first-child {
+                background: rgba(42, 0, 181, 0.54);
+            }
+            &:last-child {
+                background: rgba(46, 46, 46, 0.54);
+            }
+        }
+    }
+}
