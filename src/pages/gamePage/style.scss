@@ -1,0 +1,10 @@
+.gameTabs {
+    .tabs__list {
+        position: absolute;
+        left: 0;
+        margin: 0 16px;
+        top: 227px;
+        width: 100%;
+        max-width: calc(100% - 32px);
+    }
+}

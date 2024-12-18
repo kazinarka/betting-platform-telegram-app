@@ -4,8 +4,6 @@ import { CryptoPage } from '@/pages/cryptoPage';
 import { FriendsPage } from '@/pages/friendsPage';
 import { GamePage } from '@/pages/gamePage';
 import { HomePage } from '@/pages/homePage';
-import { LeaderboardPage } from '@/pages/leaderboardPage';
-import { TasksPage } from '@/pages/tasksPage';
 import { WalletPage } from '@/pages/walletPage';
 import { ResultPage } from '@/pages/resultPage';
 
@@ -23,8 +21,6 @@ export const routes: Route[] = [
   { path: '/friends', Component: FriendsPage, title: "Friends Page" },
   { path: '/game', Component: GamePage, title: "Game Page" },
   { path: '/home', Component: HomePage, title: "Home Page" },
-  { path: '/leader', Component: LeaderboardPage, title: "Leader Page" },
-  { path: '/tasks', Component: TasksPage, title: "Tasks Page" },
   { path: '/wallet', Component: WalletPage, title: "Wallet Page" },
   { path: '/result/:id', Component: ResultPage, title: "Result Page" },
 ];

@@ -1,0 +1,124 @@
+.walletPage {
+    display: flex;
+    padding-top: 6px;
+    flex-direction: column;
+    h1 {
+        text-align: center;
+        margin-bottom: 24px;
+    }
+    .card--info {
+        margin-bottom: 28px;
+        &__btns {
+            display: flex;
+            gap: 8px;
+            align-content: stretch;
+            button {
+                width: 100%;
+                &:first-child {
+                    background: #2A00B5;
+                }
+                &:last-child {
+                    background: rgba(42, 0, 181, 0.28);
+                }
+            }
+        }
+    }
+    .cardListWallet {
+        padding-bottom: 116px;
+    }
+    .wallet {
+        &-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 79px;
+        }
+        &-item {
+            display: flex;
+            background: rgba(43, 43, 167, 0.27);
+            border-radius: 30px;
+            padding: 12px 20px;
+            align-items: center;
+            color: #fff;
+            &__img {
+                margin-right: 20px;
+                width: 40px;
+                height: 40px;
+                img {
+                    width: 100%;
+                    height: auto;
+                }
+            }
+            &__title {
+                font-size: 18px;
+                font-weight: bold;
+            }
+            &__balance {
+                margin-left: auto;
+                font-size: 14px;
+                font-weight: 600;
+            }
+        }
+    }
+    .linkWallet {
+        height: 48px;
+        width: 100%;
+        font-size: 16px;
+        font-weight: 600;
+        background: rgba(46, 46, 46, 0.54);
+    }
+    &__modal {
+        background: #414141;
+        border-radius: 30px;
+        width: 100%;
+        max-width: 346px;
+        &-header {
+            padding: 11px 0 8px;
+            font-weight: 700;
+            font-size: 18px;
+            color: #fff;
+            text-align: center;
+            span {
+                padding-left: 12px;
+                color: #74FF74;
+            }
+        }
+        &-form {
+            background: rgba(37, 37, 37, 0.5);
+            padding: 16px 8px;
+            &__title {
+                font-weight: 600;
+                font-size: 16px;
+                line-height: 1;
+                letter-spacing: 0.02em;
+                color: #cdcdcd;
+                margin-bottom: 8px;
+                text-align: center;
+            }
+        }
+        &-reward {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 17px 8px;
+            font-weight: 400;
+            font-size: 17px;
+            line-height: 22px;
+            letter-spacing: -0.02em;
+            &__title {
+                color: #fff;
+            }
+            &__count {
+                color: #74ff74;
+            }
+        }
+        &-button {
+            margin: 0 9.5px;
+            margin-bottom: 11px;
+            margin-top: 8px;
+            button {
+                background: rgba(42, 0, 181, 0.54);
+                width: 100%;
+            }
+        }
+    }
+}

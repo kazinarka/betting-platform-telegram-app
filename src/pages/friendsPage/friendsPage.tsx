@@ -21,8 +21,7 @@ export const FriendsPage = () => {
                 <div className="container">
                     <Card className="card--info" variant="primary" >
                         <Typography variant="p">Gained rating points</Typography>
-                        <Typography variant="h1">20.00 points</Typography>
-                        <Button>Leaderboard</Button>
+                        <Typography variant="h1">00.00 SOL</Typography>
                     </Card>
                 </div>
                 <Card variant="full">
