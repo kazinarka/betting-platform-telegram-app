@@ -5,11 +5,6 @@ export const menuData = [
         icon: "home",
     },
     {
-        name: "Tasks",
-        link: "/tasks",
-        icon: "tasks",
-    },
-    {
         name: "Game",
         link: "/game",
         icon: "game",

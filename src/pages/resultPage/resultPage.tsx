@@ -7,7 +7,7 @@ export const ResultPage = () => {
     const params = useParams();
 
     useEffect(() => {
-        console.log(params);
+        
     }, [params]);
 
     return (
