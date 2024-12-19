@@ -28,6 +28,7 @@ export const NavBar = () => {
                                     />
                                     :
                                     <Icon 
+                                        size={30}
                                         fill={`${isActive ? "white" : "#8E8E93"}`} 
                                         src={`/menu/${item.icon}.svg`} 
                                     />
