@@ -40,6 +40,13 @@
             color: #FFFFFF;
         }
     }
+    &-bottom {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 8px;
+        font-size: 16px;
+        color: #fff;
+    }
     &-more {
         position: absolute;
         right: 13px;

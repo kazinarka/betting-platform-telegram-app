@@ -30,4 +30,44 @@
             margin-bottom: 0;
         }
     }
+    &__modal {
+        border-radius: 30px;
+        background: #5a5a5a;
+        padding: 16px;
+        position: relative;
+        margin: 0 16px;
+        &-header {
+            font-weight: 700;
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        &-close {
+            position: absolute;
+            left: 16px;
+            top: 16px;
+        }
+        &-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            &__row {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                &-title {
+                    color: #fff;
+                    font-size: 18px;
+                    span {
+                        color: #74ff74;
+                    }
+                }
+                &-desc {
+                    font-size: 16px;
+                    color: #c1c1c1;
+                }
+            }
+        }
+    }
 }
