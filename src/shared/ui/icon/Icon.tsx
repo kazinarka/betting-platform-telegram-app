@@ -23,6 +23,8 @@ export const Icon = ({
         <SVG  
             className={clsx('icon', className)} 
             src={src}
+            width={size}
+            height={size}
             onClick={onClick}
             beforeInjection={(svg) => {
                 svg.setAttribute('width', `${size}`);

@@ -5,7 +5,7 @@ import { CryptoContent } from "./components/cryptoContent";
 import { SportContent } from "./components/sportContent";
 import { PoliticsContent } from "./components/politicsContent";
 
-const tabHeader = ["Crypto", "Sport", "Politics"]
+const tabHeader = ["Finance", "Sport", "Events"]
 
 export const GamePage = () => {
     return (

@@ -23,6 +23,7 @@ export const NavBar = () => {
                             <>
                                 {item.icon === "tasks" || item.icon === "wallet" ?
                                     <Icon 
+                                        size={30}
                                         stroke={`${isActive ? "white" : "#8E8E93"}`} 
                                         src={`/menu/${item.icon}.svg`} 
                                     />
