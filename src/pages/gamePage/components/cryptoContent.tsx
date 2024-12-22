@@ -1,8 +1,68 @@
 import { Card } from "@/shared/ui/card";
 import "./style.scss";
 import { Link } from "react-router-dom";
+import {useEffect, useRef, useState} from "react";
+import { useNavigate } from "react-router-dom";
+import {useWallet} from "@/contexts/WalletContext";
+import { web3 } from "@coral-xyz/anchor";
+import { IPropsCryptoData } from "@/pages/cryptoPage/cryptoPage"
 
 export const CryptoContent = () => {
+    const { provider, client } = useWallet();
+    const hasFetched = useRef(false);
+    const [ruffles, setRuffles] = useState<IPropsCryptoData[]>([]);
+    const navigate = useNavigate();
+
+    const fetchData = async () => {
+        let bettings = await client.findBettingsFiltered(new web3.PublicKey('4kMtMnYWFbsMc7M3jcdnfCceHaiXmrqaMz2QZQAmn88i'), undefined, undefined, 'Crypto')
+        const currentTime = Date.now()
+
+        bettings = await Promise.all(
+          bettings.map(async betting => {
+              const endTime = new Date(Number(betting.account.endTime) * 1000)
+              if (endTime.getTime() - currentTime > 0) {
+                  const name = betting.account.name
+                  const leftVotesAmount = Number(betting.account.leftVotesAmount)
+                  const rightVotesAmount = Number(betting.account.rightVotesAmount)
+                  const totalVotes = leftVotesAmount + rightVotesAmount
+                  const leftVotesPercent = totalVotes != 0 ? (leftVotesAmount / totalVotes).toFixed(2) : '0'
+                  const rightVotesPercent = totalVotes != 0 ? (rightVotesAmount / totalVotes).toFixed(2) : '0'
+
+                  const startDate = Number(betting.account.startTime) * 1000
+                  const endDate = Number(betting.account.endTime) * 1000
+                  const bettingTime = endDate - startDate
+
+                  const bettingHours = Math.floor(bettingTime / (1000 * 60 * 60));
+                  const bettingMinutes = Math.floor((bettingTime % (1000 * 60 * 60)) / (1000 * 60));
+
+                  const formattedBettingTime = `${bettingHours.toString().padStart(2, '0')}H ${bettingMinutes.toString().padStart(2, '0')}M`;
+                  const address = await client.pda.betting(betting.account.manager, name)
+
+                  return {
+                      name: name.slice(0, name.indexOf('#')),
+                      leftName: betting.account.leftOption,
+                      rightName: betting.account.rightOption,
+                      leftVotesPercent,
+                      rightVotesPercent,
+                      time: formattedBettingTime,
+                      bettingAddress: address.toString()
+                  }
+              }
+          })
+        )
+
+        setRuffles(bettings.filter(betting => betting !== undefined))
+    }
+
+    useEffect(() => {
+        console.log(ruffles)
+        if (navigate) {
+            if (hasFetched.current) return;
+            hasFetched.current = true;
+            fetchData();
+        }
+    }, [navigate, ruffles]);
+
     return (
         <div className="gameTabContent">
             <img className="gameTabContent-img" src="/chart.png" />
