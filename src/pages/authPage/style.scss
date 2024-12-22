@@ -9,6 +9,22 @@
         text-align: center;
         margin-bottom: 35px;
     }
+    &__topBtn {
+        flex-direction: column;
+        width: calc(100% - 23px);
+        padding: 10px;
+        text-align: center;
+        font-size: 16px;
+        border-radius: 30px;
+        margin-bottom: 20px;
+
+        button {
+            width: 100%;
+            &:first-child {
+                background: rgba(42, 0, 181, 0.54);
+            }
+        }
+    }
     form {
         background: rgba(101, 79, 79, 0.31);
         border-radius: 30px;
@@ -35,4 +51,8 @@
             }
         }
     }
+}
+
+.typography-wrapper {
+    margin-top: 35px;
 }
