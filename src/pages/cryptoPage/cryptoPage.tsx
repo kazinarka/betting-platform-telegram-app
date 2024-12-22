@@ -4,6 +4,17 @@ import { Card } from "@/shared/ui/card";
 import { Button } from "@/shared/ui/button";
 import { Typography } from "@/shared/ui/typography";
 import { Stats } from "./components/Stats";
+
+export interface IPropsCryptoData {
+    name: string;
+    leftName: string;
+    rightName: string;
+    leftVotesPercent: string;
+    rightVotesPercent: string;
+    time: string;
+    bettingAddress: string;
+}
+
 export const CryptoPage = () => {
     return (
         <Page navBar={false}>
