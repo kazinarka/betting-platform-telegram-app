@@ -6,6 +6,8 @@ import { Root } from '@/components/Root.tsx';
 import { EnvUnsupported } from '@/components/EnvUnsupported.tsx';
 import { init } from '@/init.ts';
 
+import { WalletProvider } from '@/contexts/WalletContext';
+
 import '@telegram-apps/telegram-ui/dist/styles.css';
 import './index.scss';
 import "./shared/styles/fonts.scss";
@@ -21,7 +23,9 @@ try {
 
   root.render(
     <StrictMode>
-      <Root/>
+      <WalletProvider>
+        <Root />
+      </WalletProvider>
     </StrictMode>,
   );
 } catch (e) {
