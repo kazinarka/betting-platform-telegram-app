@@ -24,11 +24,10 @@ export const AuthPage = () => {
             try {
                 const keypair = createKeypairFromPrivateKey(privateKey);
                 setPublicKey(keypair.publicKey.toString());
+                setWallet('https://api.devnet.solana.com', keypair)
             } catch {
                 setPublicKey("");
             }
-            const keypair = createKeypairFromPrivateKey(privateKey);
-            setWallet('https://api.devnet.solana.com', keypair)
         } else {
             setPublicKey("");
         }
