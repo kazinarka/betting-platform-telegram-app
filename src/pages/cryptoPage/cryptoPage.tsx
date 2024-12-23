@@ -32,8 +32,6 @@ export const CryptoPage = () => {
 
     const fetchData = async (address: web3.PublicKey) => {
         const betting = await client.fetchBetting(address)
-        console.log(address.toString())
-        console.log(betting)
         const name = betting.name
         setAddress(address.toString())
 
