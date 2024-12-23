@@ -9,10 +9,12 @@ import { web3 } from "@coral-xyz/anchor";
 import {useWallet} from "@/contexts/WalletContext";
 import Modal from "react-modal";
 import {getTokenSymbol} from "@/sdk";
+import { useNavigate } from "react-router-dom";
 
 export const CryptoPage = () => {
     const {id} = useParams();
-    const { client } = useWallet();
+    const { provider, client } = useWallet();
+    const [address, setAddress] = useState<string>('');
     const [name, setName] = useState<string>('');
     const [leftName, setLeftName] = useState<string>('');
     const [rightName, setRightName] = useState<string>('');
@@ -23,10 +25,17 @@ export const CryptoPage = () => {
     const [managerFee, setManagerFee] = useState<number>(0);
     const [token, setToken] = useState<string>('');
     const [tokenAddress, setTokenAddress] = useState<string>('');
+    const [potentialReward, setPotentialReward] = useState<number | null>(null);
+    const [betAmount, setBetAmount] = useState<number>(0);
+    const [choice, setChoice] = useState<number>(0);
+    const navigate = useNavigate();
 
     const fetchData = async (address: web3.PublicKey) => {
         const betting = await client.fetchBetting(address)
+        console.log(address.toString())
+        console.log(betting)
         const name = betting.name
+        setAddress(address.toString())
 
         setTokenAddress(betting.token == null ? '' : betting.token.toString())
         setToken(await getTokenSymbol('https://api.devnet.solana.com', betting.token == null ? undefined : betting.token.toString()))
@@ -55,6 +64,22 @@ export const CryptoPage = () => {
         setTime(formattedBettingTime)
         setManagerFee(betting.fee / 10)
     }
+
+    const calculatePotentialReward = async (amount: number, side: number) => {
+        setChoice(side)
+        setPotentialReward(await client.calculatePotentialReward(new web3.PublicKey(address), amount, side))
+    };
+
+    const submitBet = async () => {
+        try {
+            const {tx} = await client.bet({betting: new web3.PublicKey(address), amount: betAmount, choice});
+            const hash = await provider.sendAndConfirm(tx)
+            console.log(hash)
+            navigate("/home");
+        } catch (error) {
+            console.error("Error submitting bet:", error);
+        }
+    };
 
     useEffect(() => {
         if (id) {
@@ -92,10 +117,26 @@ export const CryptoPage = () => {
                             </div>
                         </div>
                     </div>
-                    <div className="cryptoCard-btns">
-                        <Button>GO {leftName}</Button>
-                        <Button>GO {rightName}</Button>
+                    <div className="cryptoCard-form">
+                        <input
+                          type="number"
+                          placeholder="Enter bet amount"
+                          value={betAmount}
+                          onChange={(e) => setBetAmount(parseFloat(e.target.value))}
+                          step="0.01"
+                          min="0.01"
+                        />
                     </div>
+                    `<div className="cryptoCard-btns">
+                        <Button onClick={() => { calculatePotentialReward(betAmount, 1) }}>GO {leftName}</Button>
+                        <Button onClick={() => { calculatePotentialReward(betAmount, 2) }}>GO {rightName}</Button>
+                    </div>
+                    {potentialReward !== null && (
+                      <div className="cryptoCard-reward">
+                          <Typography variant="h4">Potential Reward: {potentialReward.toFixed(2)}</Typography>
+                      </div>
+                    )}`
+                    <Button onClick={submitBet} className="cryptoCard-btns__submit">Submit Bet</Button>
                 </Card>
             </div>
             <Modal
@@ -115,7 +156,7 @@ export const CryptoPage = () => {
                 <div className="homePage__modal-content">
                     <div className="homePage__modal-content__row">
                         <div className="homePage__modal-content__row-title"><span>Manager fee:</span> {managerFee}%</div>
-                        <div className="homePage__modal-content__row-desc">Percentage of the rate that goes to manager wallet after platform fee</div>
+                        <div className="homePage__modal-content__row-desc">The percentage of the rate allocated to the manager's wallet after deducting the platform fee.</div>
                     </div>
                     <div className="homePage__modal-content__row">
                         <div className="homePage__modal-content__row-title"><span>Token:</span> {token}</div>
