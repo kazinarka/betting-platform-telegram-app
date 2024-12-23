@@ -9,7 +9,6 @@ import {useEffect, useRef, useState} from "react";
 import Modal from 'react-modal';
 import {useWallet} from "@/contexts/WalletContext";
 import { web3 } from "@coral-xyz/anchor";
-import { getTokenSymbol } from "@/sdk";
 
 export const HomePage = () => {
     const [modalFees, setModalFees] = useState(false);
@@ -31,9 +30,8 @@ export const HomePage = () => {
             setBalance(Number(balance.toFixed(2)))
             setTotalBettings((await client.findBettingsFiltered(new web3.PublicKey('4kMtMnYWFbsMc7M3jcdnfCceHaiXmrqaMz2QZQAmn88i'))).length)
             const orders = await Promise.all(bets.map(async (bet: any) => {
-                const token = bet.account.token == null ? undefined : bet.account.token
-                const symbol = await getTokenSymbol(provider.connection.rpcEndpoint, token)
                 const betting = await client.fetchBetting(bet.account.betting)
+                const name = betting.name.slice(0, betting.name.indexOf('#'))
 
                 const result = JSON.stringify(betting.result)
                 let resultIndex
@@ -84,7 +82,7 @@ export const HomePage = () => {
                 const formattedBettingTime = `${bettingDays.toString().padStart(2, '0')}d ${bettingHours.toString().padStart(2, '0')}h ${bettingMinutes.toString().padStart(2, '0')}m`;
 
                 return {
-                    currency: symbol,
+                    name,
                     coll: formattedChoice,
                     time: formattedBettingTime,
                     content: formattedTime,

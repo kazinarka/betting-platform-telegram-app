@@ -5,7 +5,7 @@ import { Typography } from "@/shared/ui/typography";
 import { Link } from "react-router-dom";
 
 export interface IPropsData {
-    currency: string;
+    name: string;
     coll: string;
     time: string;
     content: string;
@@ -31,7 +31,7 @@ export const OrderCard = ({
                     })}>
                         <Button className="order-more">More</Button>
                         <div className="order-header">
-                            {item.currency} | <span>{item.coll}</span> | {item.time}
+                            {item.name} | <span>{item.coll}</span> | {item.time}
                         </div>
                         <div className="order-content">
                             {item.result === "Lost" && <Typography className="Lost" variant="h2">Lost</Typography>}
