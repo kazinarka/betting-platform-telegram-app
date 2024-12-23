@@ -48,12 +48,12 @@ export const CryptoContent = () => {
 
     return (
         <div className="gameTabContent">
-            <img className="gameTabContent-img" src="/chart.png" />
+            <img className="gameTabContent-img" src="/coin.png" />
             <Card variant="full" className="gameTabContent-full">
                 {ruffles && ruffles.map((data) => (
                   <Link className="gameTabContent-cryptoBlock" to={`/game/${data.bettingAddress}`}>
                       <div className="gameTabContent-cryptoBlock__img">
-                          <img src="/solana.png" alt="" />
+                          <img src="/chart.png" alt="" />
                       </div>
                       <div className="gameTabContent-cryptoBlock__title">{data.name}</div>
                       <div className="gameTabContent-cryptoBlock__next">
