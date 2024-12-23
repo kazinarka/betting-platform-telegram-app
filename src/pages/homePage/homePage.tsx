@@ -8,14 +8,12 @@ import { IPropsData } from "@/features/orderCard/orderCard";
 import {useEffect, useRef, useState} from "react";
 import Modal from 'react-modal';
 import {useWallet} from "@/contexts/WalletContext";
-import { useNavigate } from "react-router-dom";
 import { web3 } from "@coral-xyz/anchor";
 import { getTokenSymbol } from "@/sdk";
 
 export const HomePage = () => {
     const [modalFees, setModalFees] = useState(false);
     const { provider, client } = useWallet();
-    const navigate = useNavigate();
     const hasFetched = useRef(false);
     const [totalBettings, setTotalBettings] = useState<number>(0);
     const [balance, setBalance] = useState<number>(0);
@@ -32,7 +30,7 @@ export const HomePage = () => {
             setReferralFee(config.referralFee / 10)
             setBalance(Number(balance.toFixed(2)))
             setTotalBettings((await client.findBettingsFiltered(new web3.PublicKey('4kMtMnYWFbsMc7M3jcdnfCceHaiXmrqaMz2QZQAmn88i'))).length)
-            const orders = await Promise.all(bets.map(async bet => {
+            const orders = await Promise.all(bets.map(async (bet: any) => {
                 const token = bet.account.token == null ? undefined : bet.account.token
                 const symbol = await getTokenSymbol(provider.connection.rpcEndpoint, token)
                 const betting = await client.fetchBetting(bet.account.betting)
@@ -101,11 +99,9 @@ export const HomePage = () => {
     };
 
     useEffect(() => {
-        if (navigate) {
-            if (hasFetched.current) return;
-            hasFetched.current = true;
-            fetchData();
-        }
+        if (hasFetched.current) return;
+        hasFetched.current = true;
+        fetchData();
     }, []);
 
     return (

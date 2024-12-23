@@ -65,14 +65,16 @@ export const AuthPage = () => {
 
     return (
         <Page back={false} navBar={false}>
-            <div className="authPage">
-                <Typography variant="h1">Registration</Typography>
-                <Typography variant="p">Connect your wallet</Typography>
+            <div className="authPage">  
+                <div className="authPage-header">
+                    <Typography variant="p">Connect your wallet</Typography>
+                    <Typography variant="h1">Registration</Typography>
+                </div>
                 <div className="authPage__topBtn">
                     <Button onClick={create} theme="primary" >Create new wallet</Button>
                 </div>
                 <Card variant="full">
-                    <Form>
+                    <Form onSubmit={() => {}}>
                         <Input
                           name="privateKey"
                           label="Your Wallet Private Key"
