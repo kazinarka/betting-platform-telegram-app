@@ -4,6 +4,8 @@ import { Card } from "@/shared/ui/card";
 import { Button } from "@/shared/ui/button";
 import { Typography } from "@/shared/ui/typography";
 import { Stats } from "./components/Stats";
+import { useParams } from "react-router-dom";
+import { useEffect } from "react";
 
 export interface IPropsCryptoData {
     name: string;
@@ -16,6 +18,13 @@ export interface IPropsCryptoData {
 }
 
 export const CryptoPage = () => {
+
+    const {id} = useParams();
+
+    useEffect(() => {
+        console.log(id)
+    }, [id])
+    
     return (
         <Page navBar={false}>
             <div className="cryptoCardPage">

@@ -2,23 +2,21 @@ import { Card } from "@/shared/ui/card";
 import "./style.scss";
 import { Link } from "react-router-dom";
 import {useEffect, useRef, useState} from "react";
-import { useNavigate } from "react-router-dom";
 import {useWallet} from "@/contexts/WalletContext";
 import { web3 } from "@coral-xyz/anchor";
 import { IPropsCryptoData } from "@/pages/cryptoPage/cryptoPage"
 
 export const CryptoContent = () => {
-    const { provider, client } = useWallet();
+    const { client } = useWallet();
     const hasFetched = useRef(false);
     const [ruffles, setRuffles] = useState<IPropsCryptoData[]>([]);
-    const navigate = useNavigate();
 
     const fetchData = async () => {
         let bettings = await client.findBettingsFiltered(new web3.PublicKey('4kMtMnYWFbsMc7M3jcdnfCceHaiXmrqaMz2QZQAmn88i'), undefined, undefined, 'Crypto')
         const currentTime = Date.now()
 
         bettings = await Promise.all(
-          bettings.map(async betting => {
+          bettings.map(async (betting: any) => {
               const endTime = new Date(Number(betting.account.endTime) * 1000)
               if (endTime.getTime() - currentTime > 0) {
                   const name = betting.account.name
@@ -51,23 +49,22 @@ export const CryptoContent = () => {
           })
         )
 
-        setRuffles(bettings.filter(betting => betting !== undefined))
+        setRuffles(bettings.filter((betting: any) => betting !== undefined))
     }
 
     useEffect(() => {
         console.log(ruffles)
-        if (navigate) {
-            if (hasFetched.current) return;
-            hasFetched.current = true;
-            fetchData();
-        }
-    }, [navigate, ruffles]);
+        if (hasFetched.current) return;
+        hasFetched.current = true;
+        fetchData();
+    }, [ruffles]);
 
     return (
         <div className="gameTabContent">
             <img className="gameTabContent-img" src="/chart.png" />
             <Card variant="full" className="gameTabContent-full">
-                <Link className="gameTabContent-cryptoBlock" to="/crypto">
+                {/* Заместо ruffles передаем переменную с нашим ID или чем либо еще для определния ставки */}
+                <Link className="gameTabContent-cryptoBlock" to={`/game/${123}`}> 
                     <div className="gameTabContent-cryptoBlock__img">
                         <img src="/solana.png" alt="" />
                     </div>

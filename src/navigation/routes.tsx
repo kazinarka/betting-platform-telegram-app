@@ -17,9 +17,9 @@ interface Route {
 
 export const routes: Route[] = [
   { path: '/', Component: AuthPage },
-  { path: '/crypto', Component: CryptoPage, title: "Crypto Page" },
   { path: '/friends', Component: FriendsPage, title: "Friends Page" },
   { path: '/game', Component: GamePage, title: "Game Page" },
+  { path: '/game/:id', Component: CryptoPage, title: "Game Page" },
   { path: '/home', Component: HomePage, title: "Home Page" },
   { path: '/wallet', Component: WalletPage, title: "Wallet Page" },
   { path: '/result/:id', Component: ResultPage, title: "Result Page" },
