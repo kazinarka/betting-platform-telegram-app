@@ -22,11 +22,11 @@ export const HomePage = () => {
     const [orders, setOrders] = useState<IPropsData[]>([]);
     const [platformFee, setPlatformFee] = useState<number>(0);
     const [referralFee, setReferralFee] = useState<number>(0);
-    const [currentTime, setCurrentTime] = useState<number>(0);
 
     const fetchData = async () => {
         try {
             const bets = await client.fetchBetsByWalletSortedRecent(provider.wallet.publicKey, new web3.PublicKey('4kMtMnYWFbsMc7M3jcdnfCceHaiXmrqaMz2QZQAmn88i'), true)
+            console.log('aaa')
             const balance = await client.fetchBalance()
             const config = await client.findConfig()
             setPlatformFee(config.platformFee / 10)
@@ -74,16 +74,17 @@ export const HomePage = () => {
                 const timeLeft = endDate - currentTime
                 const bettingTime = endDate - startDate
 
+                // const days = Math.floor(timeLeft / (1000 * 60 * 60));
                 const hours = Math.floor(timeLeft / (1000 * 60 * 60));
                 const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
 
-                const formattedTime = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                const formattedTime = `${hours.toString().padStart(2, '0')}h ${minutes.toString().padStart(2, '0')}m`;
 
-                const bettinHhours = Math.floor(bettingTime / (1000 * 60 * 60));
+                // const bettingDays = Math.floor(bettingTime / (1000 * 60 * 60));
+                const bettingHours = Math.floor(bettingTime / (1000 * 60 * 60));
                 const bettingMinutes = Math.floor((bettingTime % (1000 * 60 * 60)) / (1000 * 60));
 
-                const formattedBettingTime = `${bettinHhours.toString().padStart(2, '0')}:${bettingMinutes.toString().padStart(2, '0')}`;
+                const formattedBettingTime = `${bettingHours.toString().padStart(2, '0')}h ${bettingMinutes.toString().padStart(2, '0')}m`;
 
                 return {
                     currency: symbol,
@@ -101,26 +102,12 @@ export const HomePage = () => {
     };
 
     useEffect(() => {
-        const timePassed = Date.now() - currentTime
-        if (timePassed > 0) {
-            setCurrentTime(Date.now())
-            setOrders(orders.map(order => {
-                order.value -= timePassed
-                const hours = Math.floor(order.value / (1000 * 60 * 60));
-                const minutes = Math.floor((order.value % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((order.value % (1000 * 60)) / 1000);
-
-                order.content = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-
-                return order
-            }))
-        }
         if (navigate) {
             if (hasFetched.current) return;
             hasFetched.current = true;
             fetchData();
         }
-    }, [navigate, currentTime]);
+    }, []);
 
     return (
         <Page>
