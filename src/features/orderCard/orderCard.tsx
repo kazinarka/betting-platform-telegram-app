@@ -9,6 +9,7 @@ export interface IPropsData {
     coll: string;
     time: string;
     content: string;
+    value: number;
     result: "Lost" | "Won" | "Draw" | "In Progress";
 }
 

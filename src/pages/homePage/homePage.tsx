@@ -22,6 +22,7 @@ export const HomePage = () => {
     const [orders, setOrders] = useState<IPropsData[]>([]);
     const [platformFee, setPlatformFee] = useState<number>(0);
     const [referralFee, setReferralFee] = useState<number>(0);
+    const [currentTime, setCurrentTime] = useState<number>(0);
 
     const fetchData = async () => {
         try {
@@ -32,10 +33,10 @@ export const HomePage = () => {
             setReferralFee(config.referralFee / 10)
             setBalance(Number(balance.toFixed(2)))
             setTotalBettings((await client.findBettingsFiltered(new web3.PublicKey('4kMtMnYWFbsMc7M3jcdnfCceHaiXmrqaMz2QZQAmn88i'))).length)
-            const orders = bets.map(async bet => {
-                const token = bet.token == null ? undefined : bet.token
+            const orders = await Promise.all(bets.map(async bet => {
+                const token = bet.account.token == null ? undefined : bet.account.token
                 const symbol = await getTokenSymbol(provider.connection.rpcEndpoint, token)
-                const betting = await client.fetchBetting(bet.betting)
+                const betting = await client.fetchBetting(bet.account.betting)
 
                 const result = JSON.stringify(betting.result)
                 let resultIndex
@@ -50,7 +51,7 @@ export const HomePage = () => {
                 }
 
                 let resultFormatted
-                if (resultIndex == bet.choice) {
+                if (resultIndex == bet.account.choice) {
                     resultFormatted = 'Won'
                 } else if (resultIndex == 0) {
                     resultFormatted = 'In Progress'
@@ -61,15 +62,15 @@ export const HomePage = () => {
                 }
 
                 let formattedChoice
-                if (bet.choice == 1) {
+                if (bet.account.choice == 1) {
                     formattedChoice = betting.leftOption
                 } else {
                     formattedChoice = betting.rightOption
                 }
 
                 const currentTime = Date.now()
-                const startDate = (new Date(Number(betting.startTime) * 1000)).getDate()
-                const endDate = (new Date(Number(betting.endTime) * 1000)).getDate()
+                const startDate = (new Date(Number(betting.startTime) * 1000)).getTime()
+                const endDate = (new Date(Number(betting.endTime) * 1000)).getTime()
                 const timeLeft = endDate - currentTime
                 const bettingTime = endDate - startDate
 
@@ -82,16 +83,17 @@ export const HomePage = () => {
                 const bettinHhours = Math.floor(bettingTime / (1000 * 60 * 60));
                 const bettingMinutes = Math.floor((bettingTime % (1000 * 60 * 60)) / (1000 * 60));
 
-                const formattedBettingTime = `${bettinHhours.toString().padStart(2, '0')}:${bettingMinutes.toString().padStart(2, '0')}}`;
+                const formattedBettingTime = `${bettinHhours.toString().padStart(2, '0')}:${bettingMinutes.toString().padStart(2, '0')}`;
 
                 return {
                     currency: symbol,
                     coll: formattedChoice,
                     time: formattedBettingTime,
                     content: formattedTime,
+                    value: timeLeft,
                     result: resultFormatted
                 }
-            })
+            }))
             setOrders(orders)
         } catch (error) {
             console.error("Error fetching data:", error);
@@ -99,12 +101,26 @@ export const HomePage = () => {
     };
 
     useEffect(() => {
+        const timePassed = Date.now() - currentTime
+        if (timePassed > 0) {
+            setCurrentTime(Date.now())
+            setOrders(orders.map(order => {
+                order.value -= timePassed
+                const hours = Math.floor(order.value / (1000 * 60 * 60));
+                const minutes = Math.floor((order.value % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((order.value % (1000 * 60)) / 1000);
+
+                order.content = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                return order
+            }))
+        }
         if (navigate) {
             if (hasFetched.current) return;
             hasFetched.current = true;
             fetchData();
         }
-    }, [navigate]);
+    }, [navigate, currentTime]);
 
     return (
         <Page>
