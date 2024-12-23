@@ -74,17 +74,17 @@ export const HomePage = () => {
                 const timeLeft = endDate - currentTime
                 const bettingTime = endDate - startDate
 
-                // const days = Math.floor(timeLeft / (1000 * 60 * 60));
-                const hours = Math.floor(timeLeft / (1000 * 60 * 60));
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                 const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
 
-                const formattedTime = `${hours.toString().padStart(2, '0')}h ${minutes.toString().padStart(2, '0')}m`;
+                const formattedTime = `${days.toString().padStart(2, '0')}d ${hours.toString().padStart(2, '0')}h ${minutes.toString().padStart(2, '0')}m`;
 
-                // const bettingDays = Math.floor(bettingTime / (1000 * 60 * 60));
-                const bettingHours = Math.floor(bettingTime / (1000 * 60 * 60));
+                const bettingDays = Math.floor(bettingTime / (1000 * 60 * 60 * 24));
+                const bettingHours = Math.floor((bettingTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                 const bettingMinutes = Math.floor((bettingTime % (1000 * 60 * 60)) / (1000 * 60));
 
-                const formattedBettingTime = `${bettingHours.toString().padStart(2, '0')}h ${bettingMinutes.toString().padStart(2, '0')}m`;
+                const formattedBettingTime = `${bettingDays.toString().padStart(2, '0')}d ${bettingHours.toString().padStart(2, '0')}h ${bettingMinutes.toString().padStart(2, '0')}m`;
 
                 return {
                     currency: symbol,
