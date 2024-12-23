@@ -18,7 +18,6 @@ export const CryptoContent = () => {
     const fetchData = async () => {
         let bettings = await client.findBettingsFiltered(new web3.PublicKey('4kMtMnYWFbsMc7M3jcdnfCceHaiXmrqaMz2QZQAmn88i'), undefined, undefined, 'Crypto')
         const currentTime = Date.now()
-        console.log(bettings)
 
         bettings = await Promise.all(
           bettings.map(async (betting: any) => {
@@ -35,12 +34,10 @@ export const CryptoContent = () => {
           })
         )
 
-        setRuffles(bettings.filter((betting: any) => betting !== undefined))
-        console.log(ruffles)
+        setRuffles(bettings.filter((betting: any) => betting !== undefined && !betting.name.includes('USDT')))
     }
 
     useEffect(() => {
-        console.log(ruffles)
         if (hasFetched.current) return;
         hasFetched.current = true;
         fetchData();
