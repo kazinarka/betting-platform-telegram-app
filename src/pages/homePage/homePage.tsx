@@ -24,7 +24,6 @@ export const HomePage = () => {
     const fetchData = async () => {
         try {
             const bets = await client.fetchBetsByWalletSortedRecent(provider.wallet.publicKey, new web3.PublicKey('4kMtMnYWFbsMc7M3jcdnfCceHaiXmrqaMz2QZQAmn88i'), true)
-            console.log('aaa')
             const balance = await client.fetchBalance()
             const config = await client.findConfig()
             setPlatformFee(config.platformFee / 10)
