@@ -12,13 +12,14 @@ interface IPropsInput {
     placeholder?: string;
     validation?: object;
     className?: string;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    maskOptions?: any;
+    maskOptions?: any; // eslint-disable-next-line @typescript-eslint/no-explicit-any
     required?: boolean;
     pattern?: string;
     value?: string;
-     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    onChange?: (e?: any) => void;
+    step?: number | string;
+    min?: number | string; 
+    max?: number | string; 
+    onChange?: (e?: any) => void; // eslint-disable-next-line @typescript-eslint/no-explicit-any
 }
 
 export const Input = ({
@@ -33,6 +34,9 @@ export const Input = ({
     required = false,
     pattern,
     onChange,
+    step,
+    min,
+    max,
     ...rest
   }: IPropsInput) => {
     const { register, formState: { errors } } = useFormContext();
@@ -62,6 +66,9 @@ export const Input = ({
                 ref={setInputRef}  // Используем callback ref
                 as="input"
                 id={name}
+                step={step}
+                min={min}
+                max={max}
                 onChange={onChange}
                 value={value}
                 type={type}

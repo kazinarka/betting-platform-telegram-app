@@ -10,6 +10,7 @@ import {useWallet} from "@/contexts/WalletContext";
 import Modal from "react-modal";
 import {getTokenSymbol} from "@/sdk";
 import { useNavigate } from "react-router-dom";
+import { Input } from "@/shared/ui/input";
 
 export const CryptoPage = () => {
     const {id} = useParams();
@@ -117,23 +118,24 @@ export const CryptoPage = () => {
                         </div>
                     </div>
                     <div className="cryptoCard-form">
-                        <input
-                          type="number"
-                          placeholder="Enter bet amount"
-                          value={betAmount}
-                          onChange={(e) => setBetAmount(parseFloat(e.target.value))}
-                          step="0.01"
-                          min="0.01"
+                        <Input
+                            name="amount"
+                            type="number"
+                            placeholder="Enter bet amount"
+                            value={String(betAmount)}
+                            onChange={(e) => setBetAmount(parseFloat(e.target.value))}
+                            step="0.01"
+                            min="0.01"
                         />
                     </div>
-                    `<div className="cryptoCard-btns">
+                    <div className="cryptoCard-btns">
                         <Button onClick={() => { calculatePotentialReward(betAmount, 1) }}>GO {leftName}</Button>
                         <Button onClick={() => { calculatePotentialReward(betAmount, 2) }}>GO {rightName}</Button>
                     </div>
                     {potentialReward !== null && (
-                      <div className="cryptoCard-reward">
-                          <Typography variant="h4">Potential Reward: {potentialReward.toFixed(2)}</Typography>
-                      </div>
+                        <div className="cryptoCard-reward">
+                            <Typography variant="h4">Potential Reward: {potentialReward.toFixed(2)}</Typography>
+                        </div>
                     )}`
                     <Button onClick={submitBet} className="cryptoCard-btns__submit">Submit Bet</Button>
                 </Card>
