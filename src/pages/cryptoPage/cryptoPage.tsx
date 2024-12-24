@@ -11,6 +11,7 @@ import Modal from "react-modal";
 import {getTokenSymbol} from "@/sdk";
 import { useNavigate } from "react-router-dom";
 import { Input } from "@/shared/ui/input";
+import { Form } from "@/shared/ui/form";
 
 export const CryptoPage = () => {
     const {id} = useParams();
@@ -118,15 +119,19 @@ export const CryptoPage = () => {
                         </div>
                     </div>
                     <div className="cryptoCard-form">
-                        <Input
-                            name="amount"
-                            type="number"
-                            placeholder="Enter bet amount"
-                            value={String(betAmount)}
-                            onChange={(e) => setBetAmount(parseFloat(e.target.value))}
-                            step="0.01"
-                            min="0.01"
-                        />
+                        <Form
+                            onSubmit={() => {}}
+                        >
+                            <Input
+                                name="amount"
+                                type="number"
+                                placeholder="Enter bet amount"
+                                value={String(betAmount)}
+                                onChange={(e) => setBetAmount(parseFloat(e.target.value))}
+                                step="0.01"
+                                min="0.01"
+                            />
+                        </Form>
                     </div>
                     <div className="cryptoCard-btns">
                         <Button onClick={() => { calculatePotentialReward(betAmount, 1) }}>GO {leftName}</Button>
@@ -136,15 +141,15 @@ export const CryptoPage = () => {
                         <div className="cryptoCard-reward">
                             <Typography variant="h4">Potential Reward: {potentialReward.toFixed(2)}</Typography>
                         </div>
-                    )}`
-                    <Button onClick={submitBet} className="cryptoCard-btns__submit">Submit Bet</Button>
+                    )}
+                    <Button onClick={submitBet} theme="primary" className="cryptoCard-submit">Submit Bet</Button>
                 </Card>
             </div>
             <Modal
-              className="homePage__modal"
-              isOpen={modalFees}
-              onRequestClose={() => setModalFees(false)}
-              overlayClassName="modal-overlay"
+                className="homePage__modal"
+                isOpen={modalFees}
+                onRequestClose={() => setModalFees(false)}
+                overlayClassName="modal-overlay"
             >
                 <div className="homePage__modal-close" onClick={() => setModalFees(false)}>
                     <svg width="13" height="22" viewBox="0 0 13 22" fill="none" xmlns="http://www.w3.org/2000/svg">
