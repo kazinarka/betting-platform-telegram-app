@@ -11,7 +11,8 @@ export const SportContent = () => {
             <img className="gameTabContent-img" src="/ball.png" />
             <Card variant="full" className="gameTabContent-full">
                 <div className="orderList">
-                    <Link to={`/crypto`}>
+                    {/* Заместо 123 передаем переменную с нашим ID или чем либо еще для определния ставки */}
+                    <Link to={`/game/${123}`}>
                         <div className={clsx("order")}>
                                 <Button className="order-more">КХЛ</Button>
                                 <div className="order-header">

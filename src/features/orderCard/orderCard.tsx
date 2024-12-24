@@ -5,11 +5,12 @@ import { Typography } from "@/shared/ui/typography";
 import { Link } from "react-router-dom";
 
 export interface IPropsData {
-    currency: string;
+    name: string;
     coll: string;
     time: string;
     content: string;
-    result: "loss" | "won" | "inProcess";
+    value: number;
+    result: "Lost" | "Won" | "Draw" | "In Progress";
 }
 
 interface IPropsOrderCard {
@@ -24,17 +25,18 @@ export const OrderCard = ({
             {data && data.map((item, index) => (
                 <Link to={`/result/${item.result}`} key={index}>
                     <div className={clsx("order", {
-                        "loss": item.result === "loss",
-                        "won": item.result === "won"
+                        "Lost": item.result === "Lost",
+                        "Won": item.result === "Won",
+                        "Draw": item.result === "Draw"
                     })}>
                         <Button className="order-more">More</Button>
                         <div className="order-header">
-                            {item.currency} | <span>{item.coll}</span> | {item.time}
+                            {item.name} | <span>{item.coll}</span> | {item.time}
                         </div>
                         <div className="order-content">
-                            {item.result === "loss" && <Typography className="loss" variant="h2">Lost</Typography>}
-                            {item.result === "won" && <Typography className="won" variant="h2">Won</Typography>}
-                            {item.result === "inProcess" && <Typography className="process" variant="h2">{item.content}</Typography>}
+                            {item.result === "Lost" && <Typography className="Lost" variant="h2">Lost</Typography>}
+                            {item.result === "Won" && <Typography className="Won" variant="h2">Won</Typography>}
+                            {item.result === "In Progress" && <Typography className="process" variant="h2">{item.content}</Typography>}
                         </div>
                     </div>
                 </Link>
