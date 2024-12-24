@@ -155,7 +155,7 @@ export const CryptoPage = () => {
                 <div className="homePage__modal-content">
                     <div className="homePage__modal-content__row">
                         <div className="homePage__modal-content__row-title"><span>Manager fee:</span> {managerFee}%</div>
-                        <div className="homePage__modal-content__row-desc">The percentage of the rate allocated to the manager's wallet after deducting the platform fee.</div>
+                        <div className="homePage__modal-content__row-desc">The percentage of the rate allocated to the manager&apos;s wallet after deducting the platform fee.</div>
                     </div>
                     <div className="homePage__modal-content__row">
                         <div className="homePage__modal-content__row-title"><span>Token:</span> {token}</div>
