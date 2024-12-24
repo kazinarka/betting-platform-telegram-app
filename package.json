@@ -14,20 +14,29 @@
     "predeploy": "npm run build"
   },
   "dependencies": {
+    "@coral-xyz/anchor": "^0.28.0",
     "@headlessui/react": "^2.2.0",
+    "@metaplex-foundation/js": "^0.20.1",
+    "@solana/spl-token": "^0.4.6",
     "@telegram-apps/sdk-react": "^2.0.10",
     "@telegram-apps/telegram-ui": "^2.1.5",
     "@tonconnect/ui-react": "^2.0.5",
+    "buffer": "^6.0.3",
     "clsx": "^2.1.1",
+    "crypto-browserify": "^3.12.1",
     "eruda": "^3.0.1",
+    "events": "^3.3.0",
     "imask": "^7.6.1",
+    "process": "^0.11.10",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-hook-form": "^7.54.1",
     "react-modal": "^3.16.3",
     "react-router-dom": "^6.23.0",
     "react-svg": "^16.2.0",
-    "sass": "^1.83.0"
+    "sass": "^1.83.0",
+    "stream-browserify": "^3.0.0",
+    "vite-plugin-node-polyfills": "^0.22.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.2.0",
