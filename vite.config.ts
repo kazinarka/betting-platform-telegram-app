@@ -29,12 +29,13 @@ export default defineConfig({
       stream: 'stream-browserify',
       crypto: 'crypto-browserify',
       events: 'events',
-      process: 'process/browser',
+      process: 'process',
+      assert: 'assert',
     }
   },
   build: {
     rollupOptions: {
-      external: ['stream', 'crypto', 'events', 'process']
+      external: ['stream', 'crypto', 'events', 'process', 'assert']
     },
   }
 });
