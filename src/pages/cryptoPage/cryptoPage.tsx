@@ -65,7 +65,8 @@ export const CryptoPage = () => {
 
     const calculatePotentialReward = async (amount: number, side: number) => {
         setChoice(side)
-        setPotentialReward(await client.calculatePotentialReward(new web3.PublicKey(address), amount, side))
+        const potentialReward = await client.calculatePotentialReward(new web3.PublicKey(address), amount, side)
+        setPotentialReward(isNaN(potentialReward) ? 0.00 : potentialReward)
     };
 
     const submitBet = async () => {
