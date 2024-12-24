@@ -36,6 +36,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       external: ['assert', 'stream', 'crypto', 'events', 'process']
-    }
+    },
+    manifest: true,
+    emptyOutDir: true,
+    assetsDir:'',
   }
 });
