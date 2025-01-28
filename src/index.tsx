@@ -10,7 +10,7 @@ import { WalletProvider } from '@/contexts/WalletContext';
 
 import '@telegram-apps/telegram-ui/dist/styles.css';
 import './index.scss';
-import "./shared/styles/fonts.scss";
+import './shared/styles/fonts.scss';
 
 // Mock the environment in case, we are outside Telegram.
 import './mockEnv.ts';

@@ -1,0 +1,64 @@
+.friends-page {
+	height: 100vh;
+	display: flex;
+	padding-top: 6px;
+	flex-direction: column;
+	box-sizing: border-box;
+
+	&__header {
+		text-align: center;
+	}
+
+	&__box {
+		margin: 32px auto;
+		text-align: center;
+	}
+
+	&__card-inner {
+		padding: 16px;
+	}
+
+	.empty {
+		display: flex;
+		flex-direction: column;
+		gap: 7px;
+		justify-content: center;
+		align-items: center;
+		padding-top: 60px;
+
+		h3 {
+			text-align: center;
+		}
+	}
+
+	&__list {
+		margin-top: 4px;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+}
+
+.friends-item {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 8px;
+	background-color: rgba(37, 37, 37, 0.5);
+	border-radius: 30px;
+
+	&__address {
+		color: #ffffff;
+		text-transform: uppercase;
+		max-width: 80px;
+		overflow: hidden;
+		text-overflow: ellipsis
+	}
+
+	&__points {
+		margin-left: 8px;
+		color: #74FF74;
+		font-weight: bold;
+		font-size: 18px;
+	}
+}

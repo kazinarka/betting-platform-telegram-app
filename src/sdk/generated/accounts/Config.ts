@@ -5,10 +5,10 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as web3 from '@solana/web3.js'
+import * as web3 from '@solana/web3.js';
 // @ts-ignore
-import * as beetSolana from '@metaplex-foundation/beet-solana'
-import * as beet from '@metaplex-foundation/beet'
+import * as beetSolana from '@metaplex-foundation/beet-solana';
+import * as beet from '@metaplex-foundation/beet';
 
 /**
  * Arguments used to create {@link Config}
@@ -21,7 +21,7 @@ export type ConfigArgs = {
   platformFee: number
 }
 
-export const configDiscriminator = [155, 12, 170, 224, 30, 250, 204, 130]
+export const configDiscriminator = [155, 12, 170, 224, 30, 250, 204, 130];
 /**
  * Holds the data for the {@link Config} Account and provides de/serialization
  * functionality for that data
@@ -40,7 +40,7 @@ export class Config implements ConfigArgs {
    * Creates a {@link Config} instance from the provided args.
    */
   static fromArgs(args: ConfigArgs) {
-    return new Config(args.admin, args.referralFee, args.platformFee)
+    return new Config(args.admin, args.referralFee, args.platformFee);
   }
 
   /**
@@ -51,7 +51,7 @@ export class Config implements ConfigArgs {
     accountInfo: web3.AccountInfo<Buffer>,
     offset = 0
   ): [Config, number] {
-    return Config.deserialize(accountInfo.data, offset)
+    return Config.deserialize(accountInfo.data, offset);
   }
 
   /**
@@ -68,11 +68,11 @@ export class Config implements ConfigArgs {
     const accountInfo = await connection.getAccountInfo(
       address,
       commitmentOrConfig
-    )
+    );
     if (accountInfo == null) {
-      throw new Error(`Unable to find Config account at ${address}`)
+      throw new Error(`Unable to find Config account at ${address}`);
     }
-    return Config.fromAccountInfo(accountInfo, 0)[0]
+    return Config.fromAccountInfo(accountInfo, 0)[0];
   }
 
   /**
@@ -86,7 +86,7 @@ export class Config implements ConfigArgs {
       '7etNBa4NoezntPPo9oqUgSKghRBipjXLsSXX5dAohBfQ'
     )
   ) {
-    return beetSolana.GpaBuilder.fromStruct(programId, configBeet)
+    return beetSolana.GpaBuilder.fromStruct(programId, configBeet);
   }
 
   /**
@@ -94,7 +94,7 @@ export class Config implements ConfigArgs {
    * @returns a tuple of the account data and the offset up to which the buffer was read to obtain it.
    */
   static deserialize(buf: Buffer, offset = 0): [Config, number] {
-    return configBeet.deserialize(buf, offset)
+    return configBeet.deserialize(buf, offset);
   }
 
   /**
@@ -105,7 +105,7 @@ export class Config implements ConfigArgs {
     return configBeet.serialize({
       accountDiscriminator: configDiscriminator,
       ...this,
-    })
+    });
   }
 
   /**
@@ -113,7 +113,7 @@ export class Config implements ConfigArgs {
    * {@link Config}
    */
   static get byteSize() {
-    return configBeet.byteSize
+    return configBeet.byteSize;
   }
 
   /**
@@ -129,7 +129,7 @@ export class Config implements ConfigArgs {
     return connection.getMinimumBalanceForRentExemption(
       Config.byteSize,
       commitment
-    )
+    );
   }
 
   /**
@@ -137,7 +137,7 @@ export class Config implements ConfigArgs {
    * hold {@link Config} data.
    */
   static hasCorrectByteSize(buf: Buffer, offset = 0) {
-    return buf.byteLength - offset === Config.byteSize
+    return buf.byteLength - offset === Config.byteSize;
   }
 
   /**
@@ -149,7 +149,7 @@ export class Config implements ConfigArgs {
       admin: this.admin.toBase58(),
       referralFee: this.referralFee,
       platformFee: this.platformFee,
-    }
+    };
   }
 }
 
@@ -171,4 +171,4 @@ export const configBeet = new beet.BeetStruct<
   ],
   Config.fromArgs,
   'Config'
-)
+);

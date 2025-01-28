@@ -5,10 +5,10 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as beet from '@metaplex-foundation/beet'
-import * as web3 from '@solana/web3.js'
+import * as beet from '@metaplex-foundation/beet';
+import * as web3 from '@solana/web3.js';
 // @ts-ignore
-import * as beetSolana from '@metaplex-foundation/beet-solana'
+import * as beetSolana from '@metaplex-foundation/beet-solana';
 export type CreateBettingArgs = {
   name: string
   description: string
@@ -37,4 +37,4 @@ export const createBettingArgsBeet =
       ['token', beet.coption(beetSolana.publicKey)],
     ],
     'CreateBettingArgs'
-  )
+  );

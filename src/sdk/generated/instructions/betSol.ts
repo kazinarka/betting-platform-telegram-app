@@ -5,8 +5,8 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as beet from '@metaplex-foundation/beet'
-import * as web3 from '@solana/web3.js'
+import * as beet from '@metaplex-foundation/beet';
+import * as web3 from '@solana/web3.js';
 
 /**
  * @category Instructions
@@ -35,7 +35,7 @@ export const betSolStruct = new beet.FixableBeetArgsStruct<
     ['choice', beet.u8],
   ],
   'BetSolInstructionArgs'
-)
+);
 /**
  * Accounts required by the _betSol_ instruction
  *
@@ -68,7 +68,7 @@ export type BetSolInstructionAccounts = {
 
 export const betSolInstructionDiscriminator = [
   68, 80, 170, 249, 187, 126, 97, 54,
-]
+];
 
 /**
  * Creates a _BetSol_ instruction.
@@ -88,7 +88,7 @@ export function createBetSolInstruction(
   const [data] = betSolStruct.serialize({
     instructionDiscriminator: betSolInstructionDiscriminator,
     ...args,
-  })
+  });
   const keys: web3.AccountMeta[] = [
     {
       pubkey: accounts.authority,
@@ -140,11 +140,11 @@ export function createBetSolInstruction(
       isWritable: false,
       isSigner: false,
     },
-  ]
+  ];
 
   if (accounts.anchorRemainingAccounts != null) {
     for (const acc of accounts.anchorRemainingAccounts) {
-      keys.push(acc)
+      keys.push(acc);
     }
   }
 
@@ -152,6 +152,6 @@ export function createBetSolInstruction(
     programId,
     keys,
     data,
-  })
-  return ix
+  });
+  return ix;
 }

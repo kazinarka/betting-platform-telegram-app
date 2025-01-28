@@ -1,1 +1,1 @@
-export {CryptoPage} from "./cryptoPage";
+export { CryptoPage } from './CryptoPage';

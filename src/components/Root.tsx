@@ -1,7 +1,11 @@
 import { App } from '@/components/App.tsx';
 import { ErrorBoundary } from '@/components/ErrorBoundary.tsx';
 
-function ErrorBoundaryError({ error }: { error: unknown }) {
+export interface ErrorBoundaryErrorProps {
+  error: unknown
+}
+
+function ErrorBoundaryError({ error }: ErrorBoundaryErrorProps) {
   return (
     <div>
       <p>An unhandled error occurred:</p>

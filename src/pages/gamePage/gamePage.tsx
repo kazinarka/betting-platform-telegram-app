@@ -1,20 +1,22 @@
-import { Page } from "@/components/Page";
-import "./style.scss";
-import { Tabs } from "@/shared/ui/tabs";
-import { CryptoContent } from "./components/cryptoContent";
-import { SportContent } from "./components/sportContent";
-import { PoliticsContent } from "./components/politicsContent";
+import { Page } from '@/components/Page';
+import { Tabs } from '@/shared/ui/tabs';
+import { CryptoContent } from './components/CryptoContent';
+import { SportContent } from './components/SportContent';
+import { PoliticsContent } from './components/PoliticsContent';
 
-const tabHeader = ["Finance", "Sport", "Events"]
+import './GamePage.scss';
+
+const tabHeader = ['Finance', 'Sport', 'Events'];
 
 export const GamePage = () => {
-    return (
-        <Page>
-            <Tabs 
-                className="gameTabs"
-                tabHeader={tabHeader}
-                tabContent={[<CryptoContent key="1" />, <SportContent key="2" />, <PoliticsContent key="3" />]}
-            />
-        </Page>
-    )
-}
+	return (
+		<Page>
+			<Tabs 
+				className="game-page"
+				tabListClassName="game-page__tabs"
+				tabHeader={tabHeader}
+				tabContent={[<CryptoContent key="1" />, <SportContent key="2" />, <PoliticsContent key="3" />]}
+			/>
+		</Page>
+	);
+};

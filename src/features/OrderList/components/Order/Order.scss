@@ -1,0 +1,72 @@
+.order-card {
+	position: relative;
+	border-radius: 30px;
+	padding: 13px;
+	background-color: rgba(49, 49, 49, 0.39);
+	box-shadow:
+		inset 0 2px 210px 0 rgba(0, 0, 0, 0.25),
+		0 1px 2px 0 rgba(0, 0, 0, 0.25);
+
+	&--lost {
+		background: linear-gradient(90deg, rgba(49, 49, 49, 0.39) 0%, rgba(243, 47, 47, 0.3) 100%);
+
+		& .order-card__content {
+			color: #FF7272;
+		}
+	}
+
+	&--won {
+		background: linear-gradient(90deg, rgba(49, 49, 49, 0.39) 0%, rgba(193, 255, 37, 0.5) 100%);
+
+		& .order-card__content {
+			color: #74FF74;
+		}
+	}
+
+	&--process {
+		& .order-card__content {
+			color: #FFFFFF;
+		}
+	}
+
+	&__header {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+		margin-bottom: 8px;
+		font-size: 16px;
+		color: #fff;
+
+		span {
+			color: #74FF74;
+		}
+	}
+
+	&__content {
+		text-decoration: none;
+
+		&:before {
+			content: '';
+			display: block;
+			position: absolute;
+			left: 0;
+			right: 0;
+			top: 0;
+			bottom: 0;
+		}
+	}
+
+	&__more {
+		position: absolute;
+		right: 13px;
+		top: 13px;
+		z-index: 100;
+	}
+
+	&__footer {
+		display: flex;
+		justify-content: space-between;
+		margin-top: 8px;
+		gap: 8px;
+	}
+}

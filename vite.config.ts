@@ -24,18 +24,22 @@ export default defineConfig({
     // Exposes your dev server and makes it accessible for the devices in the same network.
     // host: true,
   },
-  resolve: {
-    alias: {
-      stream: 'stream-browserify',
-      crypto: 'crypto-browserify',
-      events: 'events',
-      process: 'process',
-      assert: 'assert',
-    }
-  },
+  // resolve: {
+  //   alias: {
+  //     stream: 'stream-browserify',
+  //     crypto: 'crypto-browserify',
+  //     events: 'events',
+  //     process: 'process',
+  //     assert: 'assert',
+  //   }
+  // },
+  // build: {
+  //   rollupOptions: {
+  //     external: ['stream', 'crypto', 'events', 'process', 'assert']
+  //   },
+  // }
+  // 👇 Удалить, когда будем выкатывать в телегу и 👆 раскомментировать то, что выше
   build: {
-    rollupOptions: {
-      external: ['stream', 'crypto', 'events', 'process', 'assert']
-    },
+    target: 'esnext' //browsers can handle the latest ES features
   }
 });

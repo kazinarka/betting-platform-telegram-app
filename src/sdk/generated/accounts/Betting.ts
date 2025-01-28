@@ -5,11 +5,11 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as web3 from '@solana/web3.js'
-import * as beet from '@metaplex-foundation/beet'
+import * as web3 from '@solana/web3.js';
+import * as beet from '@metaplex-foundation/beet';
 // @ts-ignore
-import * as beetSolana from '@metaplex-foundation/beet-solana'
-import { Result, resultBeet } from '../types/Result'
+import * as beetSolana from '@metaplex-foundation/beet-solana';
+import { Result, resultBeet } from '../types/Result';
 
 /**
  * Arguments used to create {@link Betting}
@@ -34,7 +34,7 @@ export type BettingArgs = {
   token: beet.COption<web3.PublicKey>
 }
 
-export const bettingDiscriminator = [239, 124, 164, 176, 5, 29, 140, 59]
+export const bettingDiscriminator = [239, 124, 164, 176, 5, 29, 140, 59];
 /**
  * Holds the data for the {@link Betting} Account and provides de/serialization
  * functionality for that data
@@ -81,7 +81,7 @@ export class Betting implements BettingArgs {
       args.endTime,
       args.result,
       args.token
-    )
+    );
   }
 
   /**
@@ -92,7 +92,7 @@ export class Betting implements BettingArgs {
     accountInfo: web3.AccountInfo<Buffer>,
     offset = 0
   ): [Betting, number] {
-    return Betting.deserialize(accountInfo.data, offset)
+    return Betting.deserialize(accountInfo.data, offset);
   }
 
   /**
@@ -109,11 +109,11 @@ export class Betting implements BettingArgs {
     const accountInfo = await connection.getAccountInfo(
       address,
       commitmentOrConfig
-    )
+    );
     if (accountInfo == null) {
-      throw new Error(`Unable to find Betting account at ${address}`)
+      throw new Error(`Unable to find Betting account at ${address}`);
     }
-    return Betting.fromAccountInfo(accountInfo, 0)[0]
+    return Betting.fromAccountInfo(accountInfo, 0)[0];
   }
 
   /**
@@ -127,7 +127,7 @@ export class Betting implements BettingArgs {
       '7etNBa4NoezntPPo9oqUgSKghRBipjXLsSXX5dAohBfQ'
     )
   ) {
-    return beetSolana.GpaBuilder.fromStruct(programId, bettingBeet)
+    return beetSolana.GpaBuilder.fromStruct(programId, bettingBeet);
   }
 
   /**
@@ -135,7 +135,7 @@ export class Betting implements BettingArgs {
    * @returns a tuple of the account data and the offset up to which the buffer was read to obtain it.
    */
   static deserialize(buf: Buffer, offset = 0): [Betting, number] {
-    return bettingBeet.deserialize(buf, offset)
+    return bettingBeet.deserialize(buf, offset);
   }
 
   /**
@@ -146,7 +146,7 @@ export class Betting implements BettingArgs {
     return bettingBeet.serialize({
       accountDiscriminator: bettingDiscriminator,
       ...this,
-    })
+    });
   }
 
   /**
@@ -157,11 +157,11 @@ export class Betting implements BettingArgs {
    * depends on them
    */
   static byteSize(args: BettingArgs) {
-    const instance = Betting.fromArgs(args)
+    const instance = Betting.fromArgs(args);
     return bettingBeet.toFixedFromValue({
       accountDiscriminator: bettingDiscriminator,
       ...instance,
-    }).byteSize
+    }).byteSize;
   }
 
   /**
@@ -180,7 +180,7 @@ export class Betting implements BettingArgs {
     return connection.getMinimumBalanceForRentExemption(
       Betting.byteSize(args),
       commitment
-    )
+    );
   }
 
   /**
@@ -197,74 +197,74 @@ export class Betting implements BettingArgs {
       leftOption: this.leftOption,
       rightOption: this.rightOption,
       leftVotesAmount: (() => {
-        const x = <{ toNumber: () => number }>this.leftVotesAmount
+        const x = <{ toNumber: () => number }>this.leftVotesAmount;
         if (typeof x.toNumber === 'function') {
           try {
-            return x.toNumber()
+            return x.toNumber();
           } catch (_) {
-            return x
+            return x;
           }
         }
-        return x
+        return x;
       })(),
       rightVotesAmount: (() => {
-        const x = <{ toNumber: () => number }>this.rightVotesAmount
+        const x = <{ toNumber: () => number }>this.rightVotesAmount;
         if (typeof x.toNumber === 'function') {
           try {
-            return x.toNumber()
+            return x.toNumber();
           } catch (_) {
-            return x
+            return x;
           }
         }
-        return x
+        return x;
       })(),
       leftTokenAmount: (() => {
-        const x = <{ toNumber: () => number }>this.leftTokenAmount
+        const x = <{ toNumber: () => number }>this.leftTokenAmount;
         if (typeof x.toNumber === 'function') {
           try {
-            return x.toNumber()
+            return x.toNumber();
           } catch (_) {
-            return x
+            return x;
           }
         }
-        return x
+        return x;
       })(),
       rightTokenAmount: (() => {
-        const x = <{ toNumber: () => number }>this.rightTokenAmount
+        const x = <{ toNumber: () => number }>this.rightTokenAmount;
         if (typeof x.toNumber === 'function') {
           try {
-            return x.toNumber()
+            return x.toNumber();
           } catch (_) {
-            return x
+            return x;
           }
         }
-        return x
+        return x;
       })(),
       startTime: (() => {
-        const x = <{ toNumber: () => number }>this.startTime
+        const x = <{ toNumber: () => number }>this.startTime;
         if (typeof x.toNumber === 'function') {
           try {
-            return x.toNumber()
+            return x.toNumber();
           } catch (_) {
-            return x
+            return x;
           }
         }
-        return x
+        return x;
       })(),
       endTime: (() => {
-        const x = <{ toNumber: () => number }>this.endTime
+        const x = <{ toNumber: () => number }>this.endTime;
         if (typeof x.toNumber === 'function') {
           try {
-            return x.toNumber()
+            return x.toNumber();
           } catch (_) {
-            return x
+            return x;
           }
         }
-        return x
+        return x;
       })(),
       result: 'Result.' + Result[this.result],
       token: this.token,
-    }
+    };
   }
 }
 
@@ -298,4 +298,4 @@ export const bettingBeet = new beet.FixableBeetStruct<
   ],
   Betting.fromArgs,
   'Betting'
-)
+);

@@ -6,13 +6,14 @@ export function EnvUnsupported() {
   const [platform, isDark] = useMemo(() => {
     let platform = 'base';
     let isDark = false;
+
     try {
       const lp = retrieveLaunchParams();
       const { bgColor } = lp.themeParams;
+
       platform = lp.platform;
       isDark = bgColor && isRGB(bgColor) ? isColorDark(bgColor) : false;
-    } catch { /* empty */
-    }
+    } catch {}
 
     return [platform, isDark];
   }, []);

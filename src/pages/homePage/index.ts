@@ -1,1 +1,1 @@
-export {HomePage} from "./homePage";
+export { HomePage } from './HomePage';

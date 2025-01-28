@@ -1,0 +1,43 @@
+.home-page {
+	padding-top: 48px;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+
+	&__subtitle {
+		margin-bottom: 8px;
+		text-align: center;
+	}
+
+	&__title {
+		text-align: center;
+
+		img {
+			margin-right: 8px;
+			height: 29px;
+			width: 35px;
+		}
+	}
+
+	&__total {
+		margin: 24px;
+	}
+
+	&__total-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		padding: 0 7px;
+		box-sizing: border-box;
+	}
+
+	&__total-count {
+		margin: -10px 0;
+	}
+
+	&__card-inner {
+		padding: 16px;
+	}
+}

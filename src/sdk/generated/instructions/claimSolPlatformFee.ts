@@ -5,8 +5,8 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as beet from '@metaplex-foundation/beet'
-import * as web3 from '@solana/web3.js'
+import * as beet from '@metaplex-foundation/beet';
+import * as web3 from '@solana/web3.js';
 
 /**
  * @category Instructions
@@ -31,7 +31,7 @@ export const claimSolPlatformFeeStruct = new beet.BeetArgsStruct<
     ['amount', beet.u64],
   ],
   'ClaimSolPlatformFeeInstructionArgs'
-)
+);
 /**
  * Accounts required by the _claimSolPlatformFee_ instruction
  *
@@ -54,7 +54,7 @@ export type ClaimSolPlatformFeeInstructionAccounts = {
 
 export const claimSolPlatformFeeInstructionDiscriminator = [
   169, 33, 54, 227, 234, 61, 62, 242,
-]
+];
 
 /**
  * Creates a _ClaimSolPlatformFee_ instruction.
@@ -74,7 +74,7 @@ export function createClaimSolPlatformFeeInstruction(
   const [data] = claimSolPlatformFeeStruct.serialize({
     instructionDiscriminator: claimSolPlatformFeeInstructionDiscriminator,
     ...args,
-  })
+  });
   const keys: web3.AccountMeta[] = [
     {
       pubkey: accounts.authority,
@@ -101,11 +101,11 @@ export function createClaimSolPlatformFeeInstruction(
       isWritable: false,
       isSigner: false,
     },
-  ]
+  ];
 
   if (accounts.anchorRemainingAccounts != null) {
     for (const acc of accounts.anchorRemainingAccounts) {
-      keys.push(acc)
+      keys.push(acc);
     }
   }
 
@@ -113,6 +113,6 @@ export function createClaimSolPlatformFeeInstruction(
     programId,
     keys,
     data,
-  })
-  return ix
+  });
+  return ix;
 }

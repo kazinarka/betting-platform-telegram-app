@@ -47,3 +47,5 @@ export function init(debug: boolean): void {
   miniApp.bindCssVars();
   themeParams.bindCssVars();
 }
+
+// TEST COMMIT

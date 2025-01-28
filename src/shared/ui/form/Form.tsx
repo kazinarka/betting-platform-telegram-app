@@ -1,5 +1,5 @@
-import { FormProvider, useForm } from "react-hook-form";
-import "./Form.scss";
+import { FormProvider, useForm } from 'react-hook-form';
+import './Form.scss';
 
 interface IPropsForm {
     onSubmit: (data: any) => void;
@@ -16,5 +16,5 @@ export const Form = ({ onSubmit, children, defaultValues = {}, className }: IPro
                 {children}
             </form>
         </FormProvider>
-    )
-}
+    );
+};

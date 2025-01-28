@@ -1,0 +1,59 @@
+.b-modal {
+	position: relative;
+	padding: 16px;
+	margin: 0 16px;
+	background-color: #5a5a5a;
+	border-radius: 30px;
+
+	&__header {
+		margin-bottom: 24px;
+		color: #fff;
+		font-weight: 700;
+		font-size: 18px;
+		text-align: center;
+
+		span {
+			color: #74ff74;
+		}
+	}
+
+	&__close {
+		position: absolute;
+		left: 0;
+		top: 0;
+		padding: 16px;
+		background-color: transparent;
+		border: none;
+		cursor: pointer;
+
+		& > svg {
+			height: 18px;
+		}
+	}
+
+	&__content {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	&__row {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	&__row-title {
+		color: #ffffff;
+		font-size: 18px;
+
+		span {
+			color: #74ff74;
+		}
+	}
+
+	&__row-desc {
+		font-size: 16px;
+		color: #c1c1c1;
+	}
+}

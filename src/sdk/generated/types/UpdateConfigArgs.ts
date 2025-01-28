@@ -5,10 +5,10 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as web3 from '@solana/web3.js'
-import * as beet from '@metaplex-foundation/beet'
+import * as web3 from '@solana/web3.js';
+import * as beet from '@metaplex-foundation/beet';
 // @ts-ignore
-import * as beetSolana from '@metaplex-foundation/beet-solana'
+import * as beetSolana from '@metaplex-foundation/beet-solana';
 export type UpdateConfigArgs = {
   admin: beet.COption<web3.PublicKey>
   referralFee: beet.COption<number>
@@ -27,4 +27,4 @@ export const updateConfigArgsBeet =
       ['platformFee', beet.coption(beet.u16)],
     ],
     'UpdateConfigArgs'
-  )
+  );

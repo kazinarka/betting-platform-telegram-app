@@ -1,9 +1,7 @@
 import { Navigate, Route, Routes, HashRouter } from 'react-router-dom';
-
-import { routes } from '@/navigation/routes.tsx';
+import { routes } from '@/navigation/routes';
 
 export function App() {
-
   return (
     <HashRouter>
       <Routes>

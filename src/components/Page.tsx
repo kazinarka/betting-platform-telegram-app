@@ -1,26 +1,32 @@
 import { useNavigate } from 'react-router-dom';
 import { backButton } from '@telegram-apps/sdk-react';
 import { PropsWithChildren, useEffect } from 'react';
-import { NavBar } from '@/features/navBar';
+import { NavBar } from '@/features/NavBar';
 
-export function Page({ children, back = true, navBar = true }: PropsWithChildren<{
-  navBar?: boolean;
-  back?: boolean
-}>) {
+export type PageProps = PropsWithChildren<{
+  hasNavBar?: boolean;
+  hasBackButton?: boolean
+}>
+
+export function Page({ children, hasBackButton = true, hasNavBar = true }: PageProps) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (back) {
+    if (hasBackButton) {
       backButton.show();
+
       return backButton.onClick(() => {
         navigate(-1);
       });
     }
-    backButton.hide();
-  }, [back]);
 
-  return <>
-    {children}
-    {navBar && <NavBar />}
-  </>;
+    backButton.hide();
+  }, [hasBackButton]);
+
+  return (
+    <>
+      {children}
+      {hasNavBar && <NavBar />}
+    </>
+  );
 }

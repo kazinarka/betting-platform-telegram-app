@@ -1,45 +1,45 @@
-import { NavLink, useLocation } from "react-router-dom";
-import "./style.scss";
-import { Icon } from "@/shared/ui/icon";
-import { menuData } from "./consts";
+import clsx from 'clsx';
+import { NavLink } from 'react-router-dom';
+import { Icon } from '@/shared/ui/icon';
+import { menuData } from './const';
+
+import './NavBar.scss';
 
 export const NavBar = () => {
-    const location = useLocation();
-    const path = location.pathname;
-    
-    if(path == "/") {
-        return null;
-    }
+	const renderIcon = (name: string, isActive: boolean, ) => {
+		const ACTIVE_COLOR = '#FFFFFF';
+		const INACTIVE_COLOR = '#8E8E93';
 
-    return (
-        <div className="navbar">
-            <div className="navbar__list">
-                {menuData.map((item, index) => (
-                    <NavLink 
-                        to={item.link} 
-                        key={index}
-                    >
-                        {({ isActive }: { isActive: boolean }) => (
-                            <>
-                                {item.icon === "tasks" || item.icon === "wallet" ?
-                                    <Icon 
-                                        size={30}
-                                        stroke={`${isActive ? "white" : "#8E8E93"}`} 
-                                        src={`/menu/${item.icon}.svg`} 
-                                    />
-                                    :
-                                    <Icon 
-                                        size={30}
-                                        fill={`${isActive ? "white" : "#8E8E93"}`} 
-                                        src={`/menu/${item.icon}.svg`} 
-                                    />
-                                }
-                                <span className={`${isActive && "active"}`}>{item.name}</span>
-                            </>
-                        )}
-                    </NavLink>
-                ))}
-            </div>
-        </div>
-    );
+		const props = {
+			[name === 'tasks' || name === 'wallet' ? 'stroke' : 'fill']: isActive ? ACTIVE_COLOR : INACTIVE_COLOR
+		};
+
+		return (
+			<Icon
+				className="navbar__link-icon"
+				size={30}
+				src={`/menu/${name}.svg`}
+				{...props}
+			/>
+		);
+	};
+
+	return (
+		<nav className="navbar">
+			{menuData.map((item, index) => (
+				<NavLink 
+					className={'navbar__link'}
+					to={item.link} 
+					key={index}
+				>
+					{({ isActive }) => (
+						<>
+							{renderIcon(item.icon, isActive)}
+							<span className={clsx('navbar__link-text', isActive && 'navbar__link-text--active')}>{item.name}</span>
+						</>
+					)}
+				</NavLink>
+			))}
+		</nav>
+	);
 };

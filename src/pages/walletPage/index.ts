@@ -1,1 +1,1 @@
-export {WalletPage} from "./walletPage";
+export { WalletPage } from './WalletPage';

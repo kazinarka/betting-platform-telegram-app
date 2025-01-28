@@ -1,30 +1,62 @@
-import type { ComponentType, JSX } from 'react';
-import { AuthPage } from '@/pages/authPage';
-import { CryptoPage } from '@/pages/cryptoPage';
-import { FriendsPage } from '@/pages/friendsPage';
-import { GamePage } from '@/pages/gamePage';
-import { HomePage } from '@/pages/homePage';
-import { WalletPage } from '@/pages/walletPage';
-import { ResultPage } from '@/pages/resultPage';
+import type { JSX } from 'react';
+import type { RouteProps } from 'react-router-dom';
+import { AuthPage } from '@/pages/AuthPage';
+import { CryptoPage } from '@/pages/CryptoPage';
+import { FriendsPage } from '@/pages/FriendsPage';
+import { GamePage } from '@/pages/GamePage';
+import { HomePage } from '@/pages/HomePage';
+import { WalletPage } from '@/pages/WalletPage';
+import { ResultPage } from '@/pages/ResultPage';
+import { NotificationsPage } from '@/pages/NotificationsPage';
+import { Routes } from './const';
 
-
-interface Route {
-  path: string;
-  Component: ComponentType;
+type Route = RouteProps & {
   title?: string;
   icon?: JSX.Element;
 }
 
-export const routes: Route[] = [
-  { path: '/', Component: AuthPage },
-  { path: '/friends', Component: FriendsPage, title: "Friends Page" },
-  { path: '/game', Component: GamePage, title: "Game Page" },
-  { path: '/game/:id', Component: CryptoPage, title: "Game Page" },
-  { path: '/home', Component: HomePage, title: "Home Page" },
-  { path: '/wallet', Component: WalletPage, title: "Wallet Page" },
-  { path: '/result/:id', Component: ResultPage, title: "Result Page" },
-];
+/**
+ * Generates a route URL based on the provided route type and optional identifier.
+ *
+ * @param {Routes} route - The type of route to generate.
+ * @param {string} [id] - The identifier to replace in the route, required for `Routes.CRYPTO` and `Routes.RESULT`.
+ *
+ * @returns {string} The generated route URL.
+ *
+ * @example
+ * getRoute(Routes.CRYPTO, '123'); // Returns '/crypto/123' (if Routes.CRYPTO is '/crypto/:id')
+ * getRoute(Routes.RESULT, '456'); // Returns '/result/456' (if Routes.RESULT is '/result/:id')
+ * getRoute(Routes.HOME);          // Returns '/home'
+ */
+export function getRoute(route: Routes.CRYPTO, id: string): string;
+export function getRoute(route: Routes.RESULT, id: string): string;
+export function getRoute(route: Routes): string;
+export function getRoute(route: Routes, id?: string) {
+  switch (route) {
+    case Routes.CRYPTO: {
+      return Routes.CRYPTO.replace(':id', id!);
+    }
 
+    case Routes.RESULT: {
+      return Routes.RESULT.replace(':id', id!);
+    }
+
+    default: {
+      return route;
+    }
+  }
+}
+
+export const routes: Route[] = [
+  { path: Routes.AUTH, Component: AuthPage },
+  { path: Routes.FRIENDS, Component: FriendsPage, title: 'Friends Page' },
+  { path: Routes.GAME, Component: GamePage, title: 'Game Page' },
+  { path: Routes.CRYPTO, Component: CryptoPage, title: 'Game Page' },
+  { path: Routes.HOME, Component: HomePage, title: 'Home Page' },
+  { path: Routes.WALLET, Component: WalletPage, title: 'Wallet Page' },
+  { path: Routes.RESULT, Component: ResultPage, title: 'Result Page' },
+  { path: Routes.NOTIFICATIONS, Component: NotificationsPage, title: 'Notifications Page' }
+];
 
 // export const routes: Route[] = [
 //   { path: '/', Component: IndexPage },

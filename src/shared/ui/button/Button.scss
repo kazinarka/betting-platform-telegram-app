@@ -1,25 +1,94 @@
 .button {
-  outline: none;
+  padding: 16px 0;
+  font-size: 16px;
+  font-family: 'SF Pro Display', sans-serif;
+  font-weight: 600;
+  line-height: 16px;
   border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s ease;
+
   &--primary {
-    color: #fff;
-    font-size: 16px;
-    line-height: 16px;
-    letter-spacing: 2%;
-    font-weight: 600;
-    padding: 16px 0;
-    border-radius: 40px;
+    color: #ffffff;
+    background-color: rgba(42, 0, 181, 0.54);
+
+    &:hover,
+    &:focus {
+      background-color: #414141;
+    }
+  }
+
+  &--primary-light {
+    color: #ffffff;
+    background-color: rgba(42, 0, 181, 0.28);
+
+    &:hover,
+    &:focus {
+      background-color: #414141;
+    }
   }
 
   &--secondary {
+    color: #ffffff;
+    background-color: rgba(46, 46, 46, 0.54);
 
+    &:hover,
+    &:focus {
+      background-color: #414141;
+    }
   }
 
   &--tertiary {
-   
+    color: #ffffff;
+    background-color: rgba(32, 32, 125, 0.42);
+
+    &:hover,
+    &:focus {
+      background-color: #414141;
+    }
+  }
+
+  &--light {
+    color: #252525;
+    background-color: #F2F2F7;
+
+    &:hover,
+    &:focus {
+      background-color: #ffffff;
+    }
+  }
+
+  &--positive {
+    color: #ffffff;
+    background-color: #3DD598;
+
+    &:hover,
+    &:focus {
+      opacity: 0.8;
+    }
+  }
+
+  &--negative {
+    color: #ffffff;
+    background-color: #FF575F;
+
+    &:hover,
+    &:focus {
+      opacity: 0.8;
+    }
   }
 
   &--disabled {
     cursor: not-allowed;
+  }
+
+  &--full {
+    width: 100%;
+  }
+
+  &--size--small {
+    padding: 8px 16px;
   }
 }
