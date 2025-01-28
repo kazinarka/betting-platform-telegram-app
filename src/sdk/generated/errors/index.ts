@@ -8,8 +8,8 @@
 type ErrorWithCode = Error & { code: number }
 type MaybeErrorWithCode = ErrorWithCode | null | undefined
 
-const createErrorFromCodeLookup: Map<number, () => ErrorWithCode> = new Map()
-const createErrorFromNameLookup: Map<string, () => ErrorWithCode> = new Map()
+const createErrorFromCodeLookup: Map<number, () => ErrorWithCode> = new Map();
+const createErrorFromNameLookup: Map<string, () => ErrorWithCode> = new Map();
 
 /**
  * Unauthorized: 'Unauthorized action'
@@ -18,18 +18,18 @@ const createErrorFromNameLookup: Map<string, () => ErrorWithCode> = new Map()
  * @category generated
  */
 export class UnauthorizedError extends Error {
-  readonly code: number = 0x1770
-  readonly name: string = 'Unauthorized'
+  readonly code: number = 0x1770;
+  readonly name: string = 'Unauthorized';
   constructor() {
-    super('Unauthorized action')
+    super('Unauthorized action');
     if (typeof Error.captureStackTrace === 'function') {
-      Error.captureStackTrace(this, UnauthorizedError)
+      Error.captureStackTrace(this, UnauthorizedError);
     }
   }
 }
 
-createErrorFromCodeLookup.set(0x1770, () => new UnauthorizedError())
-createErrorFromNameLookup.set('Unauthorized', () => new UnauthorizedError())
+createErrorFromCodeLookup.set(0x1770, () => new UnauthorizedError());
+createErrorFromNameLookup.set('Unauthorized', () => new UnauthorizedError());
 
 /**
  * InsufficientFunds: 'Insufficient funds'
@@ -38,21 +38,21 @@ createErrorFromNameLookup.set('Unauthorized', () => new UnauthorizedError())
  * @category generated
  */
 export class InsufficientFundsError extends Error {
-  readonly code: number = 0x1771
-  readonly name: string = 'InsufficientFunds'
+  readonly code: number = 0x1771;
+  readonly name: string = 'InsufficientFunds';
   constructor() {
-    super('Insufficient funds')
+    super('Insufficient funds');
     if (typeof Error.captureStackTrace === 'function') {
-      Error.captureStackTrace(this, InsufficientFundsError)
+      Error.captureStackTrace(this, InsufficientFundsError);
     }
   }
 }
 
-createErrorFromCodeLookup.set(0x1771, () => new InsufficientFundsError())
+createErrorFromCodeLookup.set(0x1771, () => new InsufficientFundsError());
 createErrorFromNameLookup.set(
   'InsufficientFunds',
   () => new InsufficientFundsError()
-)
+);
 
 /**
  * SelfReferringProhibited: 'Self referring is not allowed'
@@ -61,21 +61,21 @@ createErrorFromNameLookup.set(
  * @category generated
  */
 export class SelfReferringProhibitedError extends Error {
-  readonly code: number = 0x1772
-  readonly name: string = 'SelfReferringProhibited'
+  readonly code: number = 0x1772;
+  readonly name: string = 'SelfReferringProhibited';
   constructor() {
-    super('Self referring is not allowed')
+    super('Self referring is not allowed');
     if (typeof Error.captureStackTrace === 'function') {
-      Error.captureStackTrace(this, SelfReferringProhibitedError)
+      Error.captureStackTrace(this, SelfReferringProhibitedError);
     }
   }
 }
 
-createErrorFromCodeLookup.set(0x1772, () => new SelfReferringProhibitedError())
+createErrorFromCodeLookup.set(0x1772, () => new SelfReferringProhibitedError());
 createErrorFromNameLookup.set(
   'SelfReferringProhibited',
   () => new SelfReferringProhibitedError()
-)
+);
 
 /**
  * WrongFee: 'Fee percent can not be grater or equal to 100%'
@@ -84,18 +84,18 @@ createErrorFromNameLookup.set(
  * @category generated
  */
 export class WrongFeeError extends Error {
-  readonly code: number = 0x1773
-  readonly name: string = 'WrongFee'
+  readonly code: number = 0x1773;
+  readonly name: string = 'WrongFee';
   constructor() {
-    super('Fee percent can not be grater or equal to 100%')
+    super('Fee percent can not be grater or equal to 100%');
     if (typeof Error.captureStackTrace === 'function') {
-      Error.captureStackTrace(this, WrongFeeError)
+      Error.captureStackTrace(this, WrongFeeError);
     }
   }
 }
 
-createErrorFromCodeLookup.set(0x1773, () => new WrongFeeError())
-createErrorFromNameLookup.set('WrongFee', () => new WrongFeeError())
+createErrorFromCodeLookup.set(0x1773, () => new WrongFeeError());
+createErrorFromNameLookup.set('WrongFee', () => new WrongFeeError());
 
 /**
  * UnderMinimumBetAmount: 'Bet amount is lower than 1000000 lamports'
@@ -104,21 +104,21 @@ createErrorFromNameLookup.set('WrongFee', () => new WrongFeeError())
  * @category generated
  */
 export class UnderMinimumBetAmountError extends Error {
-  readonly code: number = 0x1774
-  readonly name: string = 'UnderMinimumBetAmount'
+  readonly code: number = 0x1774;
+  readonly name: string = 'UnderMinimumBetAmount';
   constructor() {
-    super('Bet amount is lower than 1000000 lamports')
+    super('Bet amount is lower than 1000000 lamports');
     if (typeof Error.captureStackTrace === 'function') {
-      Error.captureStackTrace(this, UnderMinimumBetAmountError)
+      Error.captureStackTrace(this, UnderMinimumBetAmountError);
     }
   }
 }
 
-createErrorFromCodeLookup.set(0x1774, () => new UnderMinimumBetAmountError())
+createErrorFromCodeLookup.set(0x1774, () => new UnderMinimumBetAmountError());
 createErrorFromNameLookup.set(
   'UnderMinimumBetAmount',
   () => new UnderMinimumBetAmountError()
-)
+);
 
 /**
  * BettingClosed: 'Betting is closed'
@@ -127,18 +127,18 @@ createErrorFromNameLookup.set(
  * @category generated
  */
 export class BettingClosedError extends Error {
-  readonly code: number = 0x1775
-  readonly name: string = 'BettingClosed'
+  readonly code: number = 0x1775;
+  readonly name: string = 'BettingClosed';
   constructor() {
-    super('Betting is closed')
+    super('Betting is closed');
     if (typeof Error.captureStackTrace === 'function') {
-      Error.captureStackTrace(this, BettingClosedError)
+      Error.captureStackTrace(this, BettingClosedError);
     }
   }
 }
 
-createErrorFromCodeLookup.set(0x1775, () => new BettingClosedError())
-createErrorFromNameLookup.set('BettingClosed', () => new BettingClosedError())
+createErrorFromCodeLookup.set(0x1775, () => new BettingClosedError());
+createErrorFromNameLookup.set('BettingClosed', () => new BettingClosedError());
 
 /**
  * BettingStillOpened: 'Betting is still opened'
@@ -147,21 +147,21 @@ createErrorFromNameLookup.set('BettingClosed', () => new BettingClosedError())
  * @category generated
  */
 export class BettingStillOpenedError extends Error {
-  readonly code: number = 0x1776
-  readonly name: string = 'BettingStillOpened'
+  readonly code: number = 0x1776;
+  readonly name: string = 'BettingStillOpened';
   constructor() {
-    super('Betting is still opened')
+    super('Betting is still opened');
     if (typeof Error.captureStackTrace === 'function') {
-      Error.captureStackTrace(this, BettingStillOpenedError)
+      Error.captureStackTrace(this, BettingStillOpenedError);
     }
   }
 }
 
-createErrorFromCodeLookup.set(0x1776, () => new BettingStillOpenedError())
+createErrorFromCodeLookup.set(0x1776, () => new BettingStillOpenedError());
 createErrorFromNameLookup.set(
   'BettingStillOpened',
   () => new BettingStillOpenedError()
-)
+);
 
 /**
  * WrongReferral: 'Wrong referral passed'
@@ -170,18 +170,18 @@ createErrorFromNameLookup.set(
  * @category generated
  */
 export class WrongReferralError extends Error {
-  readonly code: number = 0x1777
-  readonly name: string = 'WrongReferral'
+  readonly code: number = 0x1777;
+  readonly name: string = 'WrongReferral';
   constructor() {
-    super('Wrong referral passed')
+    super('Wrong referral passed');
     if (typeof Error.captureStackTrace === 'function') {
-      Error.captureStackTrace(this, WrongReferralError)
+      Error.captureStackTrace(this, WrongReferralError);
     }
   }
 }
 
-createErrorFromCodeLookup.set(0x1777, () => new WrongReferralError())
-createErrorFromNameLookup.set('WrongReferral', () => new WrongReferralError())
+createErrorFromCodeLookup.set(0x1777, () => new WrongReferralError());
+createErrorFromNameLookup.set('WrongReferral', () => new WrongReferralError());
 
 /**
  * ChangingChoiceProhibited: 'Changing bet choice is not allowed'
@@ -190,21 +190,21 @@ createErrorFromNameLookup.set('WrongReferral', () => new WrongReferralError())
  * @category generated
  */
 export class ChangingChoiceProhibitedError extends Error {
-  readonly code: number = 0x1778
-  readonly name: string = 'ChangingChoiceProhibited'
+  readonly code: number = 0x1778;
+  readonly name: string = 'ChangingChoiceProhibited';
   constructor() {
-    super('Changing bet choice is not allowed')
+    super('Changing bet choice is not allowed');
     if (typeof Error.captureStackTrace === 'function') {
-      Error.captureStackTrace(this, ChangingChoiceProhibitedError)
+      Error.captureStackTrace(this, ChangingChoiceProhibitedError);
     }
   }
 }
 
-createErrorFromCodeLookup.set(0x1778, () => new ChangingChoiceProhibitedError())
+createErrorFromCodeLookup.set(0x1778, () => new ChangingChoiceProhibitedError());
 createErrorFromNameLookup.set(
   'ChangingChoiceProhibited',
   () => new ChangingChoiceProhibitedError()
-)
+);
 
 /**
  * WrongChoice: 'Wrong choice of bet side'
@@ -213,18 +213,18 @@ createErrorFromNameLookup.set(
  * @category generated
  */
 export class WrongChoiceError extends Error {
-  readonly code: number = 0x1779
-  readonly name: string = 'WrongChoice'
+  readonly code: number = 0x1779;
+  readonly name: string = 'WrongChoice';
   constructor() {
-    super('Wrong choice of bet side')
+    super('Wrong choice of bet side');
     if (typeof Error.captureStackTrace === 'function') {
-      Error.captureStackTrace(this, WrongChoiceError)
+      Error.captureStackTrace(this, WrongChoiceError);
     }
   }
 }
 
-createErrorFromCodeLookup.set(0x1779, () => new WrongChoiceError())
-createErrorFromNameLookup.set('WrongChoice', () => new WrongChoiceError())
+createErrorFromCodeLookup.set(0x1779, () => new WrongChoiceError());
+createErrorFromNameLookup.set('WrongChoice', () => new WrongChoiceError());
 
 /**
  * AlreadyClaimed: 'Bet rewards already claimed'
@@ -233,18 +233,18 @@ createErrorFromNameLookup.set('WrongChoice', () => new WrongChoiceError())
  * @category generated
  */
 export class AlreadyClaimedError extends Error {
-  readonly code: number = 0x177a
-  readonly name: string = 'AlreadyClaimed'
+  readonly code: number = 0x177a;
+  readonly name: string = 'AlreadyClaimed';
   constructor() {
-    super('Bet rewards already claimed')
+    super('Bet rewards already claimed');
     if (typeof Error.captureStackTrace === 'function') {
-      Error.captureStackTrace(this, AlreadyClaimedError)
+      Error.captureStackTrace(this, AlreadyClaimedError);
     }
   }
 }
 
-createErrorFromCodeLookup.set(0x177a, () => new AlreadyClaimedError())
-createErrorFromNameLookup.set('AlreadyClaimed', () => new AlreadyClaimedError())
+createErrorFromCodeLookup.set(0x177a, () => new AlreadyClaimedError());
+createErrorFromNameLookup.set('AlreadyClaimed', () => new AlreadyClaimedError());
 
 /**
  * Attempts to resolve a custom program error from the provided error code.
@@ -252,8 +252,8 @@ createErrorFromNameLookup.set('AlreadyClaimed', () => new AlreadyClaimedError())
  * @category generated
  */
 export function errorFromCode(code: number): MaybeErrorWithCode {
-  const createError = createErrorFromCodeLookup.get(code)
-  return createError != null ? createError() : null
+  const createError = createErrorFromCodeLookup.get(code);
+  return createError != null ? createError() : null;
 }
 
 /**
@@ -262,6 +262,6 @@ export function errorFromCode(code: number): MaybeErrorWithCode {
  * @category generated
  */
 export function errorFromName(name: string): MaybeErrorWithCode {
-  const createError = createErrorFromNameLookup.get(name)
-  return createError != null ? createError() : null
+  const createError = createErrorFromNameLookup.get(name);
+  return createError != null ? createError() : null;
 }

@@ -5,9 +5,9 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as splToken from '@solana/spl-token'
-import * as beet from '@metaplex-foundation/beet'
-import * as web3 from '@solana/web3.js'
+import * as splToken from '@solana/spl-token';
+import * as beet from '@metaplex-foundation/beet';
+import * as web3 from '@solana/web3.js';
 
 /**
  * @category Instructions
@@ -32,7 +32,7 @@ export const claimTokenStruct = new beet.FixableBeetArgsStruct<
     ['name', beet.utf8String],
   ],
   'ClaimTokenInstructionArgs'
-)
+);
 /**
  * Accounts required by the _claimToken_ instruction
  *
@@ -64,7 +64,7 @@ export type ClaimTokenInstructionAccounts = {
 
 export const claimTokenInstructionDiscriminator = [
   116, 206, 27, 191, 166, 19, 0, 73,
-]
+];
 
 /**
  * Creates a _ClaimToken_ instruction.
@@ -84,7 +84,7 @@ export function createClaimTokenInstruction(
   const [data] = claimTokenStruct.serialize({
     instructionDiscriminator: claimTokenInstructionDiscriminator,
     ...args,
-  })
+  });
   const keys: web3.AccountMeta[] = [
     {
       pubkey: accounts.authority,
@@ -136,11 +136,11 @@ export function createClaimTokenInstruction(
       isWritable: false,
       isSigner: false,
     },
-  ]
+  ];
 
   if (accounts.anchorRemainingAccounts != null) {
     for (const acc of accounts.anchorRemainingAccounts) {
-      keys.push(acc)
+      keys.push(acc);
     }
   }
 
@@ -148,6 +148,6 @@ export function createClaimTokenInstruction(
     programId,
     keys,
     data,
-  })
-  return ix
+  });
+  return ix;
 }

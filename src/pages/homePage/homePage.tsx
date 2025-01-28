@@ -1,156 +1,184 @@
-import { Typography } from "@/shared/ui/typography";
-import "./style.scss";
-import { Card } from "@/shared/ui/card";
-import { Page } from "@/components/Page";
-import { Button } from "@/shared/ui/button";
-import { OrderCard } from "@/features/orderCard";
-import { IPropsData } from "@/features/orderCard/orderCard";
-import {useEffect, useRef, useState} from "react";
-import Modal from 'react-modal';
-import {useWallet} from "@/contexts/WalletContext";
-import { web3 } from "@coral-xyz/anchor";
+import { useEffect, useRef, useState } from 'react';
+import { web3 } from '@coral-xyz/anchor';
+import { Typography } from '@/shared/ui/typography';
+import { Card } from '@/shared/ui/card';
+import { Button } from '@/shared/ui/button';
+import { Box } from '@/shared/ui/box';
+import { Modal } from '@/components/Modal';
+import { Page } from '@/components/Page';
+import { type OrderListItem, OrderList } from '@/features/OrderList';
+import { useWallet } from '@/contexts/WalletContext';
+import { orders as mocks } from './HomePage.mocks';
+
+import './HomePage.scss';
 
 export const HomePage = () => {
-    const [modalFees, setModalFees] = useState(false);
-    const { provider, client } = useWallet();
-    const hasFetched = useRef(false);
-    const [totalBettings, setTotalBettings] = useState<number>(0);
-    const [balance, setBalance] = useState<number>(0);
-    const [orders, setOrders] = useState<IPropsData[]>([]);
-    const [platformFee, setPlatformFee] = useState<number>(0);
-    const [referralFee, setReferralFee] = useState<number>(0);
+	const { provider, client } = useWallet();
+	const hasFetched = useRef(false);
 
-    const fetchData = async () => {
-        try {
-            const bets = await client.fetchBetsByWalletSortedRecent(provider.wallet.publicKey, new web3.PublicKey('4kMtMnYWFbsMc7M3jcdnfCceHaiXmrqaMz2QZQAmn88i'), true)
-            const balance = await client.fetchBalance()
-            const config = await client.findConfig()
-            setPlatformFee(config.platformFee / 10)
-            setReferralFee(config.referralFee / 10)
-            setBalance(Number(balance.toFixed(2)))
-            setTotalBettings((await client.findBettingsFiltered(new web3.PublicKey('4kMtMnYWFbsMc7M3jcdnfCceHaiXmrqaMz2QZQAmn88i'))).length)
-            const orders = await Promise.all(bets.map(async (bet: any) => {
-                const betting = await client.fetchBetting(bet.account.betting)
-                const name = betting.name.slice(0, betting.name.indexOf('#'))
+	const [modalFees, setModalFees] = useState(false);
+	const [totalBettings, setTotalBettings] = useState<number>(0);
+	const [balance, setBalance] = useState<number>(0);
+	const [orders, setOrders] = useState<OrderListItem[]>(mocks);
+	const [platformFee, setPlatformFee] = useState<number>(0);
+	const [referralFee, setReferralFee] = useState<number>(0);
 
-                const result = JSON.stringify(betting.result)
-                let resultIndex
-                if (result.includes('left')) {
-                    resultIndex = 1
-                } else if (result.includes('right')) {
-                    resultIndex = 2
-                } else if (result.includes('draw')) {
-                    resultIndex = 3
-                } else {
-                    resultIndex = 0
-                }
+	const fetchData = async () => {
+		try {
+			if (client == null || provider == null) {
+				throw new Error('Client is not initialized');
+			}
 
-                let resultFormatted
-                if (resultIndex == bet.account.choice) {
-                    resultFormatted = 'Won'
-                } else if (resultIndex == 0) {
-                    resultFormatted = 'In Progress'
-                } else if (resultIndex == 3) {
-                    resultFormatted = 'Draw'
-                } else {
-                    resultFormatted = 'Lost'
-                }
+			const bets = await client.fetchBetsByWalletSortedRecent(
+				provider.wallet.publicKey,
+				new web3.PublicKey('4kMtMnYWFbsMc7M3jcdnfCceHaiXmrqaMz2QZQAmn88i'),
+				true
+			);
 
-                let formattedChoice
-                if (bet.account.choice == 1) {
-                    formattedChoice = betting.leftOption
-                } else {
-                    formattedChoice = betting.rightOption
-                }
+			const balance = await client.fetchBalance();
+			const config = await client.findConfig();
 
-                const currentTime = Date.now()
-                const startDate = (new Date(Number(betting.startTime) * 1000)).getTime()
-                const endDate = (new Date(Number(betting.endTime) * 1000)).getTime()
-                const timeLeft = endDate - currentTime
-                const bettingTime = endDate - startDate
+			setPlatformFee(config.platformFee / 10);
+			setReferralFee(config.referralFee / 10);
 
-                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+			if (balance != null) {
+				setBalance(Number(balance.toFixed(2)));
+			}
 
-                const formattedTime = `${days.toString().padStart(2, '0')}d ${hours.toString().padStart(2, '0')}h ${minutes.toString().padStart(2, '0')}m`;
+			setTotalBettings(
+				(await client.findBettingsFiltered(new web3.PublicKey('4kMtMnYWFbsMc7M3jcdnfCceHaiXmrqaMz2QZQAmn88i'))).length
+			);
 
-                const bettingDays = Math.floor(bettingTime / (1000 * 60 * 60 * 24));
-                const bettingHours = Math.floor((bettingTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const bettingMinutes = Math.floor((bettingTime % (1000 * 60 * 60)) / (1000 * 60));
+			const orders = await Promise.all(bets.map(async (bet: any) => {
+				const betting = await client.fetchBetting(bet.account.betting);
+				const name = betting.name.slice(0, betting.name.indexOf('#'));
+				const result = JSON.stringify(betting.result);
 
-                const formattedBettingTime = `${bettingDays.toString().padStart(2, '0')}d ${bettingHours.toString().padStart(2, '0')}h ${bettingMinutes.toString().padStart(2, '0')}m`;
+				let resultIndex;
 
-                return {
-                    name,
-                    coll: formattedChoice,
-                    time: formattedBettingTime,
-                    content: formattedTime,
-                    value: timeLeft,
-                    result: resultFormatted
-                }
-            }))
-            setOrders(orders)
-        } catch (error) {
-            console.error("Error fetching data:", error);
-        }
-    };
+				if (result.includes('left')) {
+					resultIndex = 1;
+				} else if (result.includes('right')) {
+					resultIndex = 2;
+				} else if (result.includes('draw')) {
+					resultIndex = 3;
+				} else {
+					resultIndex = 0;
+				}
 
-    useEffect(() => {
-        if (hasFetched.current) return;
-        hasFetched.current = true;
-        fetchData();
-    }, []);
+				let resultFormatted: 'Won' | 'In Progress' | 'Draw' | 'Lost';
 
-    return (
-        <Page>
-            <div className="homePage">
-                <Typography variant="h3">Your Balance</Typography>
-                <Typography variant="h1">
-                    <img src="/solana.png" />
-                    {balance + ' SOL'}
-                </Typography>
-                <Card variant="primary" className="homePage-total">
-                    <Typography variant="h3">Total Ruffles:</Typography>
-                    <Typography variant="h1">{totalBettings}</Typography>
-                </Card>
-                <Card variant="full" className="homePage-full">
-                    <div className="card__header">
-                        <Typography variant="h3">Your orders</Typography>
-                        <Button onClick={() => setModalFees(true)}>Fees</Button>
-                    </div>
-                    <div className="order-list">
-                        <OrderCard
-                            data={orders}
-                        />
-                    </div>
-                </Card>
-            </div>
-            <Modal
-                className="homePage__modal"
-                isOpen={modalFees}
-                onRequestClose={() => setModalFees(false)}
-                overlayClassName="modal-overlay"
-            >
-                <div className="homePage__modal-close" onClick={() => setModalFees(false)}>
-                    <svg width="13" height="22" viewBox="0 0 13 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M11 2L2 11L11 20" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                </div>
-                <div className="homePage__modal-header">
-                    <span>Fees</span>
-                </div>
-                <div className="homePage__modal-content">
-                    <div className="homePage__modal-content__row">
-                        <div className="homePage__modal-content__row-title"><span>Platform fee:</span> {platformFee}%</div>
-                        <div className="homePage__modal-content__row-desc">Percentage of the rate that goes to platform wallet</div>
-                    </div>
-                    <div className="homePage__modal-content__row">
-                        <div className="homePage__modal-content__row-title"><span>Referral fee:</span> {referralFee}%</div>
-                        <div className="homePage__modal-content__row-desc">Percentage of the platform fee that goes to referral wallet</div>
-                    </div>
-                </div>
-            </Modal>
-        </Page>
-    )
-}
+				if (resultIndex === bet.account.choice) {
+					resultFormatted = 'Won';
+				} else if (resultIndex === 0) {
+					resultFormatted = 'In Progress';
+				} else if (resultIndex === 3) {
+					resultFormatted = 'Draw';
+				} else {
+					resultFormatted = 'Lost';
+				}
+
+				let formattedChoice;
+
+				if (bet.account.choice === 1) {
+					formattedChoice = betting.leftOption;
+				} else {
+					formattedChoice = betting.rightOption;
+				}
+
+				const currentTime = Date.now();
+				const startDate = (new Date(Number(betting.startTime) * 1000)).getTime();
+				const endDate = (new Date(Number(betting.endTime) * 1000)).getTime();
+				const timeLeft = endDate - currentTime;
+				const bettingTime = endDate - startDate;
+
+				const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+				const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+				const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+
+				const formattedTime = [
+					`${days.toString().padStart(2, '0')}d`,
+					`${hours.toString().padStart(2, '0')}h`,
+					`${minutes.toString().padStart(2, '0')}m`
+				].join(' ');
+
+				const bettingDays = Math.floor(bettingTime / (1000 * 60 * 60 * 24));
+				const bettingHours = Math.floor((bettingTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+				const bettingMinutes = Math.floor((bettingTime % (1000 * 60 * 60)) / (1000 * 60));
+
+				const formattedBettingTime = [
+					`${bettingDays.toString().padStart(2, '0')}d`,
+					`${bettingHours.toString().padStart(2, '0')}h`,
+					`${bettingMinutes.toString().padStart(2, '0')}m`
+				].join(' ');
+
+				return {
+					name,
+					coll: formattedChoice,
+					time: formattedBettingTime,
+					content: formattedTime,
+					value: timeLeft,
+					result: resultFormatted
+				};
+			}));
+
+			setOrders(orders);
+		} catch (error) {
+			console.error('Error fetching data:', error);
+		}
+	};
+
+	useEffect(() => {
+		if (hasFetched.current) return;
+
+		hasFetched.current = true;
+		fetchData();
+	}, [client]);
+
+	return (
+		<Page>
+			<div className="home-page">
+				<Typography className="home-page__subtitle" variant="h3">Your Balance</Typography>
+				<Typography className="home-page__title" variant="h1">
+					<img src="/solana.png" />
+					{`${balance} SOL`}
+				</Typography>
+				<Box className="home-page__total">
+					<div className="home-page__total-inner">
+						<Typography variant="h3">Total Ruffles:</Typography>
+						<Typography className="home-page__total-count" variant="h1">{totalBettings}</Typography>
+					</div>
+				</Box>
+				<Card strategy='max-height'>
+					<div className="home-page__card-inner">
+						<Card.Header>
+							<Typography variant="h3">Your orders</Typography>
+							<Button size="small" theme='tertiary' onClick={() => setModalFees(true)}>Fees</Button>
+						</Card.Header>
+						<div className="order-list">
+							<OrderList data={orders} />
+						</div>
+					</div>
+				</Card>
+			</div>
+			<Modal
+				isOpen={modalFees}
+				onClose={() => setModalFees(false)}
+				title='Fees'
+			>
+				<Modal.Table
+					rows={[
+						{
+							title: <><span>Platform fee:</span> {platformFee}%</>,
+							description: 'Percentage of the rate that goes to platform wallet'
+						},
+						{
+							title: <><span>Referral fee:</span> {referralFee}%</>,
+							description: 'Percentage of the platform fee that goes to referral wallet'
+						}
+					]}
+				/>
+			</Modal>
+		</Page>
+	);
+};

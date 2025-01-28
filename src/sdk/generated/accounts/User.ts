@@ -5,10 +5,10 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as web3 from '@solana/web3.js'
-import * as beet from '@metaplex-foundation/beet'
+import * as web3 from '@solana/web3.js';
+import * as beet from '@metaplex-foundation/beet';
 // @ts-ignore
-import * as beetSolana from '@metaplex-foundation/beet-solana'
+import * as beetSolana from '@metaplex-foundation/beet-solana';
 
 /**
  * Arguments used to create {@link User}
@@ -21,7 +21,7 @@ export type UserArgs = {
   totalBets: beet.bignum
 }
 
-export const userDiscriminator = [159, 117, 95, 227, 239, 151, 58, 236]
+export const userDiscriminator = [159, 117, 95, 227, 239, 151, 58, 236];
 /**
  * Holds the data for the {@link User} Account and provides de/serialization
  * functionality for that data
@@ -40,7 +40,7 @@ export class User implements UserArgs {
    * Creates a {@link User} instance from the provided args.
    */
   static fromArgs(args: UserArgs) {
-    return new User(args.wallet, args.referral, args.totalBets)
+    return new User(args.wallet, args.referral, args.totalBets);
   }
 
   /**
@@ -51,7 +51,7 @@ export class User implements UserArgs {
     accountInfo: web3.AccountInfo<Buffer>,
     offset = 0
   ): [User, number] {
-    return User.deserialize(accountInfo.data, offset)
+    return User.deserialize(accountInfo.data, offset);
   }
 
   /**
@@ -68,11 +68,11 @@ export class User implements UserArgs {
     const accountInfo = await connection.getAccountInfo(
       address,
       commitmentOrConfig
-    )
+    );
     if (accountInfo == null) {
-      throw new Error(`Unable to find User account at ${address}`)
+      throw new Error(`Unable to find User account at ${address}`);
     }
-    return User.fromAccountInfo(accountInfo, 0)[0]
+    return User.fromAccountInfo(accountInfo, 0)[0];
   }
 
   /**
@@ -86,7 +86,7 @@ export class User implements UserArgs {
       '7etNBa4NoezntPPo9oqUgSKghRBipjXLsSXX5dAohBfQ'
     )
   ) {
-    return beetSolana.GpaBuilder.fromStruct(programId, userBeet)
+    return beetSolana.GpaBuilder.fromStruct(programId, userBeet);
   }
 
   /**
@@ -94,7 +94,7 @@ export class User implements UserArgs {
    * @returns a tuple of the account data and the offset up to which the buffer was read to obtain it.
    */
   static deserialize(buf: Buffer, offset = 0): [User, number] {
-    return userBeet.deserialize(buf, offset)
+    return userBeet.deserialize(buf, offset);
   }
 
   /**
@@ -105,7 +105,7 @@ export class User implements UserArgs {
     return userBeet.serialize({
       accountDiscriminator: userDiscriminator,
       ...this,
-    })
+    });
   }
 
   /**
@@ -116,11 +116,11 @@ export class User implements UserArgs {
    * depends on them
    */
   static byteSize(args: UserArgs) {
-    const instance = User.fromArgs(args)
+    const instance = User.fromArgs(args);
     return userBeet.toFixedFromValue({
       accountDiscriminator: userDiscriminator,
       ...instance,
-    }).byteSize
+    }).byteSize;
   }
 
   /**
@@ -139,7 +139,7 @@ export class User implements UserArgs {
     return connection.getMinimumBalanceForRentExemption(
       User.byteSize(args),
       commitment
-    )
+    );
   }
 
   /**
@@ -151,17 +151,17 @@ export class User implements UserArgs {
       wallet: this.wallet.toBase58(),
       referral: this.referral,
       totalBets: (() => {
-        const x = <{ toNumber: () => number }>this.totalBets
+        const x = <{ toNumber: () => number }>this.totalBets;
         if (typeof x.toNumber === 'function') {
           try {
-            return x.toNumber()
+            return x.toNumber();
           } catch (_) {
-            return x
+            return x;
           }
         }
-        return x
+        return x;
       })(),
-    }
+    };
   }
 }
 
@@ -183,4 +183,4 @@ export const userBeet = new beet.FixableBeetStruct<
   ],
   User.fromArgs,
   'User'
-)
+);

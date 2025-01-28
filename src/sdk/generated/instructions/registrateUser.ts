@@ -5,10 +5,10 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as web3 from '@solana/web3.js'
-import * as beet from '@metaplex-foundation/beet'
+import * as web3 from '@solana/web3.js';
+import * as beet from '@metaplex-foundation/beet';
 // @ts-ignore
-import * as beetSolana from '@metaplex-foundation/beet-solana'
+import * as beetSolana from '@metaplex-foundation/beet-solana';
 
 /**
  * @category Instructions
@@ -33,7 +33,7 @@ export const registrateUserStruct = new beet.FixableBeetArgsStruct<
     ['referral', beet.coption(beetSolana.publicKey)],
   ],
   'RegistrateUserInstructionArgs'
-)
+);
 /**
  * Accounts required by the _registrateUser_ instruction
  *
@@ -52,7 +52,7 @@ export type RegistrateUserInstructionAccounts = {
 
 export const registrateUserInstructionDiscriminator = [
   63, 67, 69, 143, 46, 52, 92, 138,
-]
+];
 
 /**
  * Creates a _RegistrateUser_ instruction.
@@ -72,7 +72,7 @@ export function createRegistrateUserInstruction(
   const [data] = registrateUserStruct.serialize({
     instructionDiscriminator: registrateUserInstructionDiscriminator,
     ...args,
-  })
+  });
   const keys: web3.AccountMeta[] = [
     {
       pubkey: accounts.authority,
@@ -89,11 +89,11 @@ export function createRegistrateUserInstruction(
       isWritable: false,
       isSigner: false,
     },
-  ]
+  ];
 
   if (accounts.anchorRemainingAccounts != null) {
     for (const acc of accounts.anchorRemainingAccounts) {
-      keys.push(acc)
+      keys.push(acc);
     }
   }
 
@@ -101,6 +101,6 @@ export function createRegistrateUserInstruction(
     programId,
     keys,
     data,
-  })
-  return ix
+  });
+  return ix;
 }

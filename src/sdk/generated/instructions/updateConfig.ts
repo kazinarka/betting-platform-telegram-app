@@ -5,12 +5,12 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as beet from '@metaplex-foundation/beet'
-import * as web3 from '@solana/web3.js'
+import * as beet from '@metaplex-foundation/beet';
+import * as web3 from '@solana/web3.js';
 import {
   UpdateConfigArgs,
   updateConfigArgsBeet,
-} from '../types/UpdateConfigArgs'
+} from '../types/UpdateConfigArgs';
 
 /**
  * @category Instructions
@@ -35,7 +35,7 @@ export const updateConfigStruct = new beet.FixableBeetArgsStruct<
     ['args', updateConfigArgsBeet],
   ],
   'UpdateConfigInstructionArgs'
-)
+);
 /**
  * Accounts required by the _updateConfig_ instruction
  *
@@ -54,7 +54,7 @@ export type UpdateConfigInstructionAccounts = {
 
 export const updateConfigInstructionDiscriminator = [
   29, 158, 252, 191, 10, 83, 219, 99,
-]
+];
 
 /**
  * Creates a _UpdateConfig_ instruction.
@@ -74,7 +74,7 @@ export function createUpdateConfigInstruction(
   const [data] = updateConfigStruct.serialize({
     instructionDiscriminator: updateConfigInstructionDiscriminator,
     ...args,
-  })
+  });
   const keys: web3.AccountMeta[] = [
     {
       pubkey: accounts.authority,
@@ -91,11 +91,11 @@ export function createUpdateConfigInstruction(
       isWritable: false,
       isSigner: false,
     },
-  ]
+  ];
 
   if (accounts.anchorRemainingAccounts != null) {
     for (const acc of accounts.anchorRemainingAccounts) {
-      keys.push(acc)
+      keys.push(acc);
     }
   }
 
@@ -103,6 +103,6 @@ export function createUpdateConfigInstruction(
     programId,
     keys,
     data,
-  })
-  return ix
+  });
+  return ix;
 }

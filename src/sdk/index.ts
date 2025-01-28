@@ -1,8 +1,8 @@
 import { bs58 } from '@coral-xyz/anchor/dist/cjs/utils/bytes';
-import { web3, AnchorProvider, Program } from "@coral-xyz/anchor";
-import NodeWallet from "@coral-xyz/anchor/dist/cjs/nodewallet";
-import { BetAndWinClient as Client } from "./client";
-import { Metaplex } from "@metaplex-foundation/js";
+import { web3, AnchorProvider, Program } from '@coral-xyz/anchor';
+import NodeWallet from '@coral-xyz/anchor/dist/cjs/nodewallet';
+import { BetAndWinClient as Client } from './client';
+import { Metaplex } from '@metaplex-foundation/js';
 
 // Create Solana Keypair from private key
 export function createKeypairFromPrivateKey(privateKeyString: string): web3.Keypair {
@@ -16,12 +16,12 @@ export function createKeypairNew(): web3.Keypair {
 
 // Create Provider
 export function createProvider(rpc: string, keypair: web3.Keypair): AnchorProvider {
-    const opts = AnchorProvider.defaultOptions()
+    const opts = AnchorProvider.defaultOptions();
     return new AnchorProvider(
         new web3.Connection(rpc, opts),
         new NodeWallet(keypair),
         opts,
-    )
+    );
 }
 
 // fetch token symbol
@@ -34,9 +34,9 @@ export async function getTokenSymbol(rpc: string, token?: string): Promise<any> 
 
         const data = await metaplex.nfts().findByMint({ mintAddress: mintAddress });
 
-        return data.symbol
+        return data.symbol;
     }
-    return 'SOL'
+    return 'SOL';
 }
 
 // Initialize client
@@ -45,8 +45,8 @@ export function initClient(provider: AnchorProvider, keypair: web3.Keypair): Cli
         // @ts-ignore
         program: new Program(Client.IDL, Client.programId, provider),
         wallet: keypair,
-    })
+    });
 }
 
-export * from './client'
-export * from './generated'
+export * from './client';
+export * from './generated';

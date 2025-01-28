@@ -1,34 +1,29 @@
-import { Card } from "@/shared/ui/card";
-import "./style.scss";
-import { Link } from "react-router-dom";
-import { Typography } from "@/shared/ui/typography";
-import clsx from "clsx";
-import { Button } from "@/shared/ui/button";
+import { Card } from '@/shared/ui/card';
+import { Order } from '@/features/OrderList/components/Order';
+import { getRoute } from '@/navigation/routes';
+import { Routes } from '@/navigation/const';
+
+import './style.scss';
 
 export const SportContent = () => {
-    return (
-        <div className="gameTabContent">
-            <img className="gameTabContent-img" src="/ball.png" />
-            <Card variant="full" className="gameTabContent-full">
-                <div className="orderList">
-                    {/* Заместо 123 передаем переменную с нашим ID или чем либо еще для определния ставки */}
-                    <Link to={`/game/${123}`}>
-                        <div className={clsx("order")}>
-                                <Button className="order-more">КХЛ</Button>
-                                <div className="order-header">
-                                    Today | <span>19:30</span> | Динамо
-                                </div>
-                                <div className="order-content">
-                                    <Typography className="process" variant="h2">Динамо X ЦСКА</Typography>
-                                </div>
-                                <div className="order-bottom">
-                                    <span>Динамо: 225 votes</span>
-                                    <span>ЦСКА: 48 votes</span>
-                                </div>
-                            </div>
-                    </Link>
-                </div>
-            </Card>
-        </div>
-    )
-}
+	return (
+		<div className="game-page-tab">
+			<img className="game-page-tab__image" src="/ball.png" />
+			<Card strategy='max-height' className="game-page-tab__card">
+				<div className="game-page-tab__orders">
+					<Order
+						headerInfo={['Today', <span>19:30</span>, 'Динамо']}
+						footerInfo={['Динамо: 225 votes', 'ЦСКА: 48 votes']}
+						buttonText="КХЛ"
+						buttonProps={{
+							onClick: () => void 0
+						}}
+						to={getRoute(Routes.CRYPTO, '123')}
+					>
+						Динамо X ЦСКА
+					</Order>
+				</div>
+			</Card>
+		</div>
+	);
+};

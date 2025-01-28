@@ -5,8 +5,8 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as beet from '@metaplex-foundation/beet'
-import * as web3 from '@solana/web3.js'
+import * as beet from '@metaplex-foundation/beet';
+import * as web3 from '@solana/web3.js';
 
 /**
  * @category Instructions
@@ -31,7 +31,7 @@ export const claimSolStruct = new beet.FixableBeetArgsStruct<
     ['name', beet.utf8String],
   ],
   'ClaimSolInstructionArgs'
-)
+);
 /**
  * Accounts required by the _claimSol_ instruction
  *
@@ -56,7 +56,7 @@ export type ClaimSolInstructionAccounts = {
 
 export const claimSolInstructionDiscriminator = [
   139, 113, 179, 189, 190, 30, 132, 195,
-]
+];
 
 /**
  * Creates a _ClaimSol_ instruction.
@@ -76,7 +76,7 @@ export function createClaimSolInstruction(
   const [data] = claimSolStruct.serialize({
     instructionDiscriminator: claimSolInstructionDiscriminator,
     ...args,
-  })
+  });
   const keys: web3.AccountMeta[] = [
     {
       pubkey: accounts.authority,
@@ -108,11 +108,11 @@ export function createClaimSolInstruction(
       isWritable: false,
       isSigner: false,
     },
-  ]
+  ];
 
   if (accounts.anchorRemainingAccounts != null) {
     for (const acc of accounts.anchorRemainingAccounts) {
-      keys.push(acc)
+      keys.push(acc);
     }
   }
 
@@ -120,6 +120,6 @@ export function createClaimSolInstruction(
     programId,
     keys,
     data,
-  })
-  return ix
+  });
+  return ix;
 }

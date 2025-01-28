@@ -1,27 +1,40 @@
 .wrapper-input {
   display: flex;
   flex-direction: column;
+
   &__label {
+    margin-bottom: 8px;
+    color: #fff;
     font-size: 18px;
     font-weight: 700;
-    color: #fff;
-    margin-bottom: 12px;
     text-align: center;
   }
-  .input {
-    font-size: 16px;
-    color: #fff;
-    background: rgba(201, 235, 255, 0.08);
-    border-radius: 16px;
+
+  &__input {
     padding: 8px;
+    color: #fff;
+    background-color: rgba(201, 235, 255, 0.08);
+    font-size: 16px;
     border: none;
+    border-radius: 16px;
     outline: none;
+
     &::placeholder {
       font-size: 16px;
-      color: #fff;
+      color: #ffffff;
     }
+
+    &:hover,
+    &:focus {
+      // @TODO
+    }
+
     &--error {
-      
+      // @TODO
     }
+  }
+
+  &__error {
+    // @TODO
   }
 }

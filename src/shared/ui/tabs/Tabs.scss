@@ -1,34 +1,30 @@
 .tabs {
-    &__list {
-        margin: 0 16px;
-        border-radius: 9px;
-        padding: 2px;
-        background: #303030;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-    }
-    &__button {
-        font-weight: 590;
-        font-size: 16px;
-        line-height: 1;
-        letter-spacing: 0.02em;
-        text-align: center;
-        color: #fff;
-        padding: 6px 0;
-        background: none;
-        border: none;
-        outline: none;
-        &--selected {
-            border: 0.50px solid rgba(0, 0, 0, 0.04);
-            border-radius: 7px;
-            box-shadow: 0 3px 1px 0 rgba(0, 0, 0, 0.04), 0 3px 8px 0 rgba(0, 0, 0, 0.12);
-            background: #007aff;
-        }
-    }
-    &__panels {
+	&__list {
+		margin: 0 16px;
+		border-radius: 9px;
+		padding: 2px;
+		background: #303030;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+	}
 
-    }
-    &__panel {
+	&__button {
+		font-weight: 590;
+		font-size: 16px;
+		line-height: 1;
+		letter-spacing: 0.02em;
+		text-align: center;
+		color: #fff;
+		padding: 6px 0;
+		background: none;
+		border: none;
+		outline: none;
 
-    }
+		&--selected {
+			border: 0.50px solid rgba(0, 0, 0, 0.04);
+			border-radius: 7px;
+			box-shadow: 0 3px 1px 0 rgba(0, 0, 0, 0.04), 0 3px 8px 0 rgba(0, 0, 0, 0.12);
+			background: #007aff;
+		}
+	}
 }

@@ -10,8 +10,8 @@ import './DisplayData.css';
 export type DisplayDataRow =
   & { title: string }
   & (
-  | { type: 'link'; value?: string }
-  | { value: ReactNode }
+    | { type: 'link'; value?: string }
+    | { value: ReactNode }
   )
 
 export interface DisplayDataProps {

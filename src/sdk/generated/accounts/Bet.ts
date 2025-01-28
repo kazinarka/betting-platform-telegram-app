@@ -5,10 +5,10 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as web3 from '@solana/web3.js'
-import * as beet from '@metaplex-foundation/beet'
+import * as web3 from '@solana/web3.js';
+import * as beet from '@metaplex-foundation/beet';
 // @ts-ignore
-import * as beetSolana from '@metaplex-foundation/beet-solana'
+import * as beetSolana from '@metaplex-foundation/beet-solana';
 
 /**
  * Arguments used to create {@link Bet}
@@ -24,7 +24,7 @@ export type BetArgs = {
   claimed: boolean
 }
 
-export const betDiscriminator = [147, 23, 35, 59, 15, 75, 155, 32]
+export const betDiscriminator = [147, 23, 35, 59, 15, 75, 155, 32];
 /**
  * Holds the data for the {@link Bet} Account and provides de/serialization
  * functionality for that data
@@ -53,7 +53,7 @@ export class Bet implements BetArgs {
       args.choice,
       args.timestamp,
       args.claimed
-    )
+    );
   }
 
   /**
@@ -64,7 +64,7 @@ export class Bet implements BetArgs {
     accountInfo: web3.AccountInfo<Buffer>,
     offset = 0
   ): [Bet, number] {
-    return Bet.deserialize(accountInfo.data, offset)
+    return Bet.deserialize(accountInfo.data, offset);
   }
 
   /**
@@ -81,11 +81,11 @@ export class Bet implements BetArgs {
     const accountInfo = await connection.getAccountInfo(
       address,
       commitmentOrConfig
-    )
+    );
     if (accountInfo == null) {
-      throw new Error(`Unable to find Bet account at ${address}`)
+      throw new Error(`Unable to find Bet account at ${address}`);
     }
-    return Bet.fromAccountInfo(accountInfo, 0)[0]
+    return Bet.fromAccountInfo(accountInfo, 0)[0];
   }
 
   /**
@@ -99,7 +99,7 @@ export class Bet implements BetArgs {
       '7etNBa4NoezntPPo9oqUgSKghRBipjXLsSXX5dAohBfQ'
     )
   ) {
-    return beetSolana.GpaBuilder.fromStruct(programId, betBeet)
+    return beetSolana.GpaBuilder.fromStruct(programId, betBeet);
   }
 
   /**
@@ -107,7 +107,7 @@ export class Bet implements BetArgs {
    * @returns a tuple of the account data and the offset up to which the buffer was read to obtain it.
    */
   static deserialize(buf: Buffer, offset = 0): [Bet, number] {
-    return betBeet.deserialize(buf, offset)
+    return betBeet.deserialize(buf, offset);
   }
 
   /**
@@ -118,7 +118,7 @@ export class Bet implements BetArgs {
     return betBeet.serialize({
       accountDiscriminator: betDiscriminator,
       ...this,
-    })
+    });
   }
 
   /**
@@ -126,7 +126,7 @@ export class Bet implements BetArgs {
    * {@link Bet}
    */
   static get byteSize() {
-    return betBeet.byteSize
+    return betBeet.byteSize;
   }
 
   /**
@@ -142,7 +142,7 @@ export class Bet implements BetArgs {
     return connection.getMinimumBalanceForRentExemption(
       Bet.byteSize,
       commitment
-    )
+    );
   }
 
   /**
@@ -150,7 +150,7 @@ export class Bet implements BetArgs {
    * hold {@link Bet} data.
    */
   static hasCorrectByteSize(buf: Buffer, offset = 0) {
-    return buf.byteLength - offset === Bet.byteSize
+    return buf.byteLength - offset === Bet.byteSize;
   }
 
   /**
@@ -162,30 +162,30 @@ export class Bet implements BetArgs {
       user: this.user.toBase58(),
       betting: this.betting.toBase58(),
       amount: (() => {
-        const x = <{ toNumber: () => number }>this.amount
+        const x = <{ toNumber: () => number }>this.amount;
         if (typeof x.toNumber === 'function') {
           try {
-            return x.toNumber()
+            return x.toNumber();
           } catch (_) {
-            return x
+            return x;
           }
         }
-        return x
+        return x;
       })(),
       choice: this.choice,
       timestamp: (() => {
-        const x = <{ toNumber: () => number }>this.timestamp
+        const x = <{ toNumber: () => number }>this.timestamp;
         if (typeof x.toNumber === 'function') {
           try {
-            return x.toNumber()
+            return x.toNumber();
           } catch (_) {
-            return x
+            return x;
           }
         }
-        return x
+        return x;
       })(),
       claimed: this.claimed,
-    }
+    };
   }
 }
 
@@ -210,4 +210,4 @@ export const betBeet = new beet.BeetStruct<
   ],
   Bet.fromArgs,
   'Bet'
-)
+);

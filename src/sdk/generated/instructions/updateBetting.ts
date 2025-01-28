@@ -5,8 +5,8 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as beet from '@metaplex-foundation/beet'
-import * as web3 from '@solana/web3.js'
+import * as beet from '@metaplex-foundation/beet';
+import * as web3 from '@solana/web3.js';
 
 /**
  * @category Instructions
@@ -33,7 +33,7 @@ export const updateBettingStruct = new beet.FixableBeetArgsStruct<
     ['choice', beet.u8],
   ],
   'UpdateBettingInstructionArgs'
-)
+);
 /**
  * Accounts required by the _updateBetting_ instruction
  *
@@ -53,7 +53,7 @@ export type UpdateBettingInstructionAccounts = {
 
 export const updateBettingInstructionDiscriminator = [
   21, 77, 119, 3, 224, 114, 143, 171,
-]
+];
 
 /**
  * Creates a _UpdateBetting_ instruction.
@@ -73,7 +73,7 @@ export function createUpdateBettingInstruction(
   const [data] = updateBettingStruct.serialize({
     instructionDiscriminator: updateBettingInstructionDiscriminator,
     ...args,
-  })
+  });
   const keys: web3.AccountMeta[] = [
     {
       pubkey: accounts.manager,
@@ -90,11 +90,11 @@ export function createUpdateBettingInstruction(
       isWritable: true,
       isSigner: false,
     },
-  ]
+  ];
 
   if (accounts.anchorRemainingAccounts != null) {
     for (const acc of accounts.anchorRemainingAccounts) {
-      keys.push(acc)
+      keys.push(acc);
     }
   }
 
@@ -102,6 +102,6 @@ export function createUpdateBettingInstruction(
     programId,
     keys,
     data,
-  })
-  return ix
+  });
+  return ix;
 }

@@ -31,7 +31,13 @@ module.exports = {
     'react'
   ],
   rules: {
+    'max-len': ['error', { code: 120, tabWidth: 2, ignoreComments: true }],
+    'eqeqeq': ['error', 'always', { null: 'ignore' }],
+    'semi': ['error', 'always'],
+    'quotes': ['error', 'single'],
+    'object-curly-spacing': ['error', 'always'],
     'react/react-in-jsx-scope': 0,
-    "@typescript-eslint/no-explicit-any": "off"
+    '@typescript-eslint/no-explicit-any': 'off',
+    '@typescript-eslint/ban-ts-comment': 'off'
   }
 };

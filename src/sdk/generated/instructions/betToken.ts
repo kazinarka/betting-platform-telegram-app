@@ -5,9 +5,9 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as splToken from '@solana/spl-token'
-import * as beet from '@metaplex-foundation/beet'
-import * as web3 from '@solana/web3.js'
+import * as splToken from '@solana/spl-token';
+import * as beet from '@metaplex-foundation/beet';
+import * as web3 from '@solana/web3.js';
 
 /**
  * @category Instructions
@@ -36,7 +36,7 @@ export const betTokenStruct = new beet.FixableBeetArgsStruct<
     ['choice', beet.u8],
   ],
   'BetTokenInstructionArgs'
-)
+);
 /**
  * Accounts required by the _betToken_ instruction
  *
@@ -82,7 +82,7 @@ export type BetTokenInstructionAccounts = {
 
 export const betTokenInstructionDiscriminator = [
   174, 136, 79, 80, 248, 90, 6, 184,
-]
+];
 
 /**
  * Creates a _BetToken_ instruction.
@@ -102,7 +102,7 @@ export function createBetTokenInstruction(
   const [data] = betTokenStruct.serialize({
     instructionDiscriminator: betTokenInstructionDiscriminator,
     ...args,
-  })
+  });
   const keys: web3.AccountMeta[] = [
     {
       pubkey: accounts.authority,
@@ -189,11 +189,11 @@ export function createBetTokenInstruction(
       isWritable: false,
       isSigner: false,
     },
-  ]
+  ];
 
   if (accounts.anchorRemainingAccounts != null) {
     for (const acc of accounts.anchorRemainingAccounts) {
-      keys.push(acc)
+      keys.push(acc);
     }
   }
 
@@ -201,6 +201,6 @@ export function createBetTokenInstruction(
     programId,
     keys,
     data,
-  })
-  return ix
+  });
+  return ix;
 }
