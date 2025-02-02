@@ -1,0 +1,107 @@
+.wallet-page {
+	display: flex;
+	padding-top: 6px;
+	flex-direction: column;
+	height: 100%;
+	box-sizing: border-box;
+
+	&__title {
+		text-align: center;
+		margin-bottom: 24px;
+	}
+
+	&__box {
+		margin-bottom: 28px;
+		text-align: center;
+	}
+
+	&__box-title {
+		margin: 8px 0;
+	}
+
+	&__box-actions {
+		display: flex;
+		align-content: stretch;
+		gap: 8px;
+	}
+
+	&__action-wrapper {
+		margin: auto 32px 0;
+	}
+
+	&__card-inner {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		box-sizing: border-box;
+	}
+
+	&__modal {
+		padding: 0;
+		width: 100%;
+		max-width: 346px;
+	}
+
+	&__modal-header {
+		margin-bottom: -24px;
+		padding: 11px;
+	}
+
+	&__modal-form {
+		background: rgba(37, 37, 37, 0.5);
+		padding: 16px 8px;
+	}
+
+	&__modal-form-title {
+		font-weight: 600;
+		font-size: 16px;
+		line-height: 1;
+		letter-spacing: 0.02em;
+		color: #cdcdcd;
+		margin-bottom: 8px;
+		text-align: center;
+	}
+
+	&__modal-form-input {
+		&:not(:last-of-type) {
+			margin-bottom: 16px;
+		}
+	}
+
+	&__modal-button {
+		margin: 0 9.5px;
+		margin-bottom: 11px;
+		margin-top: 8px;
+	}
+
+	&__modal-deposit {
+		padding: 16px 8px;
+		margin-bottom: 24px;
+		background-color: rgba(37, 37, 37, 0.5);
+	}
+
+	&__modal-deposit-inner {
+		display: flex;
+		align-items: center;
+		padding: 8px;
+    color: #ffffff;
+    background-color: rgba(201, 235, 255, 0.08);
+		border-radius: 16px;
+	}
+
+	&__modal-deposit-value {
+		flex: 1;
+		font-weight: 600;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+}
+
+.wallet-list {
+	display: flex;
+	flex-direction: column;
+	padding: 16px;
+	gap: 8px;
+	flex: 1;
+}

@@ -20,5 +20,5 @@ export const CopyButton: FC<CopyButtonProps> = ({ value }) => {
 		<button className="copy-button" onClick={handleClick}>
 			<Icon src="/icons/copy.svg" size={24} />
 		</button>
-	)
-}
+	);
+};

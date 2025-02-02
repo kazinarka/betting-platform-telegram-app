@@ -13,7 +13,7 @@ export function EnvUnsupported() {
 
       platform = lp.platform;
       isDark = bgColor && isRGB(bgColor) ? isColorDark(bgColor) : false;
-    } catch {}
+    } catch {/* empty */}
 
     return [platform, isDark];
   }, []);

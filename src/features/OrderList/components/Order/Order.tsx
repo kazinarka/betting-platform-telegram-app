@@ -11,20 +11,20 @@ export const enum Variants {
 	WON = 'won',
 	DRAW = 'draw',
 	IN_PROGRESS = 'in-progress'
-};
+}
 
 export interface OrderProps {
 	children: ReactNode;
 	headerInfo: (string | ReactNode)[];
 	footerInfo?: [string | ReactNode, string | ReactNode];
-	buttonProps: Pick<ButtonProps, 'onClick' | 'theme' | 'disabled'>;
-	buttonText: string;
+	buttonProps?: Pick<ButtonProps, 'onClick' | 'theme' | 'disabled'>;
+	buttonText?: string;
 	variant?: Variants;
 	to?: LinkProps['to'];
 	className?: string;
 }
 
-export const Order: FC<OrderProps> = ({
+const OrderBase: FC<OrderProps> = ({
 	variant,
 	className,
 	children,
@@ -43,12 +43,14 @@ export const Order: FC<OrderProps> = ({
 				'order-card--process': variant === Variants.IN_PROGRESS
 			})}
 		>
-			<Button className="order-card__more" size='small' theme='light' {...buttonProps}>{buttonText}</Button>
+			{buttonText && (
+				<Button className="order-card__more" size='small' theme='light' {...buttonProps}>{buttonText}</Button>
+			)}
 			<Typography className="order-card__header">
 				{
 					headerInfo.map((info, index) => (
 						<>
-							{index > 0 && <div>|</div>}
+							{index > 0 && <span>|</span>}
 							{info}
 						</>
 					))
@@ -58,12 +60,12 @@ export const Order: FC<OrderProps> = ({
 				to == null
 					? (
 						<div className="order-card__content">
-							<Typography variant="h2">{children}</Typography>
+							<Typography style="h2" className="order-card__text">{children}</Typography>
 						</div>
 					)
 					: (
 						<Link className="order-card__content" to={to}>
-							<Typography variant="h2">{children}</Typography>
+							<Typography style="h2" className="order-card__text">{children}</Typography>
 						</Link>
 					)
 			}
@@ -71,8 +73,8 @@ export const Order: FC<OrderProps> = ({
 				footerInfo && (
 					<Typography className="order-card__footer">
 						{
-							footerInfo.map((info) => (
-								<span>
+							footerInfo.map((info, index) => (
+								<span key={index}>
 									{info}
 								</span>
 							))
@@ -83,3 +85,16 @@ export const Order: FC<OrderProps> = ({
 		</section>
 	);
 };
+
+const OrderSkeleton: FC<{ className?: string }> = ({ className }) => (
+	<div className={clsx('order-card-skeleton', className)}>
+		<div className='order-card-skeleton__header' />
+		<div className='order-card-skeleton__content' />
+	</div>
+);
+
+const Order = Object.assign(OrderBase, {
+	Skeleton: OrderSkeleton
+});
+
+export { Order };

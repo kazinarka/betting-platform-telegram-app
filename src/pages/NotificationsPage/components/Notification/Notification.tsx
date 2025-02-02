@@ -1,5 +1,5 @@
-import clsx from "clsx";
-import type { FC } from "react";
+import clsx from 'clsx';
+import type { FC } from 'react';
 import { Typography } from '@/shared/ui/typography';
 
 import './Notification.scss';
@@ -18,14 +18,14 @@ export interface NotificationProps {
 }
 
 const typeToIconMap: Record<NotificationType, string> = {
-	[NotificationType.CRYPTO]: "/chart.png",
-	[NotificationType.POLITICS]: "/megaphone.png",
-	[NotificationType.SPORT]: "/ball.png"
+	[NotificationType.CRYPTO]: '/chart.png',
+	[NotificationType.POLITICS]: '/megaphone.png',
+	[NotificationType.SPORT]: '/ball.png'
 };
 
 export const Notification: FC<NotificationProps> = ({ title, content, type, isFresh }) => {
 	return (
-		<section className={clsx("notification", isFresh && "notification--fresh")}>
+		<section className={clsx('notification', isFresh && 'notification--fresh')}>
 			<img className="notification__icon" src={typeToIconMap[type]} />
 			<div className="notification__inner">
 				<Typography>{title}</Typography>
