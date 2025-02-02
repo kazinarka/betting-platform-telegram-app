@@ -37,12 +37,14 @@
 		font-size: 16px;
 		color: #fff;
 
-		span {
+		i {
 			color: #74FF74;
+			font-style: normal;
 		}
 	}
 
 	&__content {
+		color: #FFFFFF;
 		text-decoration: none;
 
 		&:before {
@@ -54,6 +56,10 @@
 			top: 0;
 			bottom: 0;
 		}
+	}
+
+	&__text {
+		color: currentColor;
 	}
 
 	&__more {
@@ -68,5 +74,28 @@
 		justify-content: space-between;
 		margin-top: 8px;
 		gap: 8px;
+	}
+}
+
+.order-card-skeleton {
+	border-radius: 30px;
+	padding: 13px;
+	background-color: rgba(132, 132, 132, 0.40);
+	box-sizing: border-box;
+	animation: Pulse 1s infinite;
+
+	&__header {
+		height: 20px;
+		width: 65%;
+		border-radius: 8px;
+		margin-bottom: 8px;
+		background-color: rgba(255, 255, 255, 0.3);
+	}
+
+	&__content {
+		height: 38px;
+		width: 80%;
+		border-radius: 12px;
+		background-color: rgba(255, 255, 255, 0.3);
 	}
 }

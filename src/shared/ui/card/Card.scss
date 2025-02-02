@@ -5,6 +5,9 @@
 
 	&--strategy--max-height {
 		flex: 1;
+		padding-bottom: 108px;
+		overflow: auto;
+		scroll-behavior: smooth;
 	}
 
 	&--strategy--min-height {

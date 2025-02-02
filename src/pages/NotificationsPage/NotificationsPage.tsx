@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import { Page } from "@/components/Page";
-import { Typography } from "@/shared/ui/typography";
-import { Notification, NotificationProps, NotificationType } from "./components/Notification";
-import { Card } from "@/shared/ui/card";
+import { useEffect, useRef, useState } from 'react';
+import { Page } from '@/components/Page';
+import { Typography } from '@/shared/ui/typography';
+import { Notification, NotificationProps, NotificationType } from './components/Notification';
+import { Card } from '@/shared/ui/card';
 
 import './NotificationsPage.scss';
 
@@ -50,5 +50,5 @@ export const NotificationsPage = () => {
 				</Card>
 			</div>
 		</Page>
-	)
-}
+	);
+};

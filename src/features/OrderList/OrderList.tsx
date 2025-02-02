@@ -3,46 +3,42 @@ import { getRoute } from '@/navigation/routes';
 import { Routes } from '@/navigation/const';
 import { Order } from './components/Order';
 import { Variants } from './components/Order/Order';
+import { BettingResultTypes, formatBettingResult } from '@/helpers/betting';
 
 import './OrderList.scss';
 
 export interface OrderListItem {
+	token: string;
 	name: string;
 	coll: string;
 	time: string;
 	content: string;
 	value: number;
-	result: 'Lost' | 'Won' | 'Draw' | 'In Progress';
+	result: BettingResultTypes;
 }
 
 interface OrderListProps {
 	data?: OrderListItem[];
 }
 
-const resultToSlugMap: Record<OrderListItem['result'], string> = {
-	'Lost': 'lost',
-	'Won': 'won',
-	'Draw': 'draw',
-	'In Progress': 'in-progress'
-};
-
 const resultToVariantMap: Record<OrderListItem['result'], Variants> = {
-	'Lost': Variants.LOST,
-	'Won': Variants.WON,
-	'Draw': Variants.DRAW,
-	'In Progress': Variants.IN_PROGRESS
+	[BettingResultTypes.LOST]: Variants.LOST,
+	[BettingResultTypes.WON]: Variants.WON,
+	[BettingResultTypes.DRAW]: Variants.DRAW,
+	[BettingResultTypes.IN_PROGRESS]: Variants.IN_PROGRESS
 };
 
-export const OrderList: FC<OrderListProps> = ({ data }) => {
+const OrderListBase: FC<OrderListProps> = ({ data }) => {
 	if (data == null || data.length === 0) {
 		return null;
 	}
 
 	const getContentText = (result: OrderListItem['result']) => {
 		switch (result) {
-			case 'Lost':
-			case 'Won':
-				return result;
+			case BettingResultTypes.LOST:
+			case BettingResultTypes.WON:
+			case BettingResultTypes.DRAW:
+				return formatBettingResult(result);
 			default:
 				return;
 		}
@@ -50,19 +46,20 @@ export const OrderList: FC<OrderListProps> = ({ data }) => {
 
 	return (
 		<div className="order-list">
-			{data.map((item) => {
-				const isInProcess = item.result === 'In Progress';
+			{data.map((item, index) => {
+				const isInProcess = item.result === BettingResultTypes.IN_PROGRESS;
 
 				return (
 					<Order
-						key={item.time}
-						headerInfo={[item.name, <span>{item.coll}</span>, item.time]}
+						key={index}
+						headerInfo={[item.name, <i key={2}>{item.coll}</i>, item.time]}
 						variant={resultToVariantMap[item.result]}
-						to={isInProcess ? void 0 : getRoute(Routes.RESULT, resultToSlugMap[item.result])}
-						buttonText="More"
-						buttonProps={{
-							onClick: () => void 0
-						}}
+						to={isInProcess ? void 0 : getRoute(Routes.RESULT, item.token)}
+						// Временно отключаем 👇
+						// buttonText="More"
+						// buttonProps={{
+						// 	onClick: () => void 0
+						// }}
 					>
 						{getContentText(item.result) ?? item.content}
 					</Order>
@@ -71,3 +68,17 @@ export const OrderList: FC<OrderListProps> = ({ data }) => {
 		</div>
 	);
 };
+
+const OrderListSkeleton = () => (
+	<div className="order-list-skeleton">
+		<Order.Skeleton />
+		<Order.Skeleton />
+		<Order.Skeleton />
+	</div>
+);
+
+const OrderList = Object.assign(OrderListBase, {
+	Skeleton: OrderListSkeleton
+});
+
+export { OrderList };

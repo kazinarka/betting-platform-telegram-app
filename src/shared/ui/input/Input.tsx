@@ -1,6 +1,13 @@
 import clsx from 'clsx';
 import IMask from 'imask';
-import { useEffect, useRef, useCallback, type ChangeEventHandler, type FC } from 'react';
+import {
+	useEffect,
+	useRef,
+	useCallback,
+	type ChangeEventHandler,
+	type FC,
+	type HTMLInputTypeAttribute
+} from 'react';
 import { useFormContext } from 'react-hook-form';
 import { Input as CustomInput } from '@headlessui/react';
 
@@ -9,12 +16,13 @@ import './Input.scss';
 interface InputProps<T extends HTMLElement = HTMLInputElement> {
 	name: string;
 	label?: string;
-	type?: string;
+	type?: HTMLInputTypeAttribute;
 	placeholder?: string;
 	validation?: object;
 	className?: string;
 	maskOptions?: any;
 	required?: boolean;
+	disabled?: boolean;
 	pattern?: string;
 	value?: string;
 	step?: number | string;
@@ -33,6 +41,7 @@ export const Input: FC<InputProps> = ({
 	className = '',
 	maskOptions,
 	required = false,
+	disabled,
 	pattern,
 	onChange,
 	step,
@@ -67,6 +76,7 @@ export const Input: FC<InputProps> = ({
 				ref={setInputRef}  // Используем callback ref
 				as="input"
 				id={name}
+				name={name}
 				step={step}
 				min={min}
 				max={max}
@@ -76,6 +86,7 @@ export const Input: FC<InputProps> = ({
 				required={required}
 				pattern={pattern}
 				placeholder={placeholder}
+				disabled={disabled}
 				className={clsx(
 					'wrapper-input__input',
 					{

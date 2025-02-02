@@ -20,6 +20,7 @@ export default defineConfig({
     nodePolyfills()
   ],
   publicDir: './public',
+	envDir: './',
   server: {
     // Exposes your dev server and makes it accessible for the devices in the same network.
     // host: true,

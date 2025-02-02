@@ -10,6 +10,7 @@ interface IPropsForm {
 
 export const Form = ({ onSubmit, children, defaultValues = {}, className }: IPropsForm) => {
     const methods = useForm({ defaultValues });
+
     return (
         <FormProvider {...methods}>
             <form className={className} onSubmit={methods.handleSubmit(onSubmit)}>

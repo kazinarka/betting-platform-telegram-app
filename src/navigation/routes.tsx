@@ -8,6 +8,7 @@ import { HomePage } from '@/pages/HomePage';
 import { WalletPage } from '@/pages/WalletPage';
 import { ResultPage } from '@/pages/ResultPage';
 import { NotificationsPage } from '@/pages/NotificationsPage';
+import { withComingSoon } from '@/components/ComingSoon';
 import { Routes } from './const';
 
 type Route = RouteProps & {
@@ -49,13 +50,13 @@ export function getRoute(route: Routes, id?: string) {
 
 export const routes: Route[] = [
   { path: Routes.AUTH, Component: AuthPage },
-  { path: Routes.FRIENDS, Component: FriendsPage, title: 'Friends Page' },
+  { path: Routes.FRIENDS, Component: withComingSoon(FriendsPage), title: 'Friends Page' },
   { path: Routes.GAME, Component: GamePage, title: 'Game Page' },
   { path: Routes.CRYPTO, Component: CryptoPage, title: 'Game Page' },
   { path: Routes.HOME, Component: HomePage, title: 'Home Page' },
   { path: Routes.WALLET, Component: WalletPage, title: 'Wallet Page' },
   { path: Routes.RESULT, Component: ResultPage, title: 'Result Page' },
-  { path: Routes.NOTIFICATIONS, Component: NotificationsPage, title: 'Notifications Page' }
+  { path: Routes.NOTIFICATIONS, Component: withComingSoon(NotificationsPage), title: 'Notifications Page' }
 ];
 
 // export const routes: Route[] = [

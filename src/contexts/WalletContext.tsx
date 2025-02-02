@@ -5,17 +5,19 @@ import type { AnchorProvider, web3 } from '@coral-xyz/anchor';
 interface WalletContextType {
   provider: AnchorProvider | null;
   client: BetAndWinClient | null;
-  setWallet: (providerUrl: string, wallet: web3.Keypair) => void;
+  setWallet: (wallet: web3.Keypair) => void;
 }
 
 const WalletContext = createContext<WalletContextType | undefined>(undefined);
 
 export const WalletProvider = ({ children }: { children: ReactNode }) => {
+	const PROVIDER_URL = import.meta.env.VITE_WALLET_PROVIDER_URL;
+
   const [provider, setProvider] = useState<AnchorProvider | null>(null);
   const [client, setClient] = useState<BetAndWinClient | null>(null);
 
-  const setWallet = (providerUrl: string, wallet: web3.Keypair) => {
-    const newProvider = createProvider(providerUrl, wallet);
+  const setWallet = (wallet: web3.Keypair) => {
+    const newProvider = createProvider(PROVIDER_URL, wallet);
     const newClient = initClient(newProvider, wallet);
 
     setProvider(newProvider);

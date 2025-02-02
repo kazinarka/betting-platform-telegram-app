@@ -1,0 +1,40 @@
+.game-page {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+
+	&__tabs {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 227px;
+	}
+
+	&__tab {
+		display: flex;
+		flex-direction: column;
+		height: 100vh;
+		padding-top: 35px;
+		box-sizing: border-box;
+	}
+
+	&__tab-image {
+		width: 172px;
+		height: 172px;
+		display: block;
+		margin: 0 auto;
+	}
+
+	&__tab-card {
+		margin-top: 65px;
+	}
+
+	&__tab-card-inner {
+		padding: 16px;
+	}
+
+	&__link {
+		margin-bottom: 16px;
+	}
+}

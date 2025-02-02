@@ -136,6 +136,7 @@ export class BetAndWinClient {
 
 	async findBettingsFiltered(manager?: web3.PublicKey, referee?: web3.PublicKey, name?: string, type?: string) {
 		let accounts = await this.findBettings();
+
 		if (manager) {
 			// @ts-ignore
 			accounts = accounts.filter(a => a.account.manager.toBase58() === manager.toBase58());

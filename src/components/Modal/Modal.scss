@@ -1,7 +1,9 @@
 .b-modal {
 	position: relative;
+	width: 100%;
 	padding: 16px;
-	margin: 0 16px;
+	margin: 0;
+	box-sizing: border-box;
 	background-color: #5a5a5a;
 	border-radius: 30px;
 

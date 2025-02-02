@@ -1,24 +1,35 @@
 import clsx from 'clsx';
-import { type FC, Fragment } from 'react';
+import { type FC, type ReactNode, Fragment } from 'react';
 import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
 
 import './Tabs.scss';
 
-interface IPropsTabs {
+interface TabsPropsBase {
 	className?: string;
 	tabListClassName?: string;
 	tabHeader: string[];
-	tabContent: React.ReactNode[];
 }
 
-export const Tabs: FC<IPropsTabs> = ({
-	className,
-	tabListClassName,
-	tabHeader,
-	tabContent
-}) => {
+interface TabsPropsWithContent extends TabsPropsBase {
+	tabContent: ReactNode[];
+}
+
+interface TabsPropsWithChildren extends TabsPropsBase {
+	children: ReactNode;
+	onChange: (index: number) => void;
+}
+
+export type TabsProps = TabsPropsWithContent | TabsPropsWithChildren;
+
+const isTabContentUsed = (props: TabsProps): props is TabsPropsWithContent => 'tabContent' in props;
+
+const areChildrenUsed = (props: TabsProps): props is TabsPropsWithChildren => 'children' in props;
+
+export const Tabs: FC<TabsProps> = (props) => {
+	const { tabHeader, className, tabListClassName } = props;
+
 	return (
-		<TabGroup as="div" className={clsx('tabs', className)}>
+		<TabGroup as="div" className={clsx('tabs', className)} onChange={areChildrenUsed(props) ? props.onChange : void 0}>
 			<TabList className={clsx('tabs__list', tabListClassName)}>
 				{
 					tabHeader.map((item, index) => (
@@ -36,15 +47,22 @@ export const Tabs: FC<IPropsTabs> = ({
 					))
 				}
 			</TabList>
-			<TabPanels>
-				{
-					tabContent.map((content, index) => (
-						<TabPanel key={index}>
-							{content}
-						</TabPanel>
-					))
-				}
-			</TabPanels>
+			{
+				isTabContentUsed(props) && Array.isArray(props.tabContent) && Boolean(props.tabContent.length) && (
+					<TabPanels>
+						{
+							props.tabContent.map((content, index) => (
+								<TabPanel key={index}>
+									{content}
+								</TabPanel>
+							))
+						}
+					</TabPanels>
+				)
+			}
+			{
+				areChildrenUsed(props) && <>{props.children}</>
+			}
 		</TabGroup>
 	);
 };

@@ -1,6 +1,6 @@
-import clsx from "clsx";
+import clsx from 'clsx';
 import ReactModal from 'react-modal';
-import type { FC, ReactNode } from "react";
+import type { FC, ReactNode } from 'react';
 
 import './Modal.scss';
 
@@ -34,7 +34,13 @@ export const BaseModal: FC<ModalProps> = ({
 					hasCloseButton && (
 						<button className="b-modal__close" onClick={onClose}>
 							<svg viewBox="0 0 13 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-								<path d="M11 2L2 11L11 20" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+								<path
+									d="M11 2L2 11L11 20"
+									stroke="white"
+									strokeWidth="3"
+									strokeLinecap="round"
+									strokeLinejoin="round"
+								/>
 							</svg>
 						</button>
 					)
@@ -44,7 +50,7 @@ export const BaseModal: FC<ModalProps> = ({
 				{children}
 			</div>
 		</ReactModal>
-	)
+	);
 };
 
 export interface ModalTableRow {
@@ -56,12 +62,12 @@ export interface ModalTableProps {
 	rows: ModalTableRow[];
 }
 
-const ModalTable: FC<ModalTableProps> = ({rows}) => {
+const ModalTable: FC<ModalTableProps> = ({ rows }) => {
 	return (
 		<>
 			{
-				rows.map((row) => (
-					<div className="b-modal__row">
+				rows.map((row, index) => (
+					<div key={index} className="b-modal__row">
 						<div className="b-modal__row-title">{row.title}</div>
 						<div className="b-modal__row-desc">{row.description}</div>
 					</div>
