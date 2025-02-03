@@ -19,6 +19,7 @@ import { Routes } from '@/navigation/const';
 import { Spinner } from '@/shared/ui/spinner';
 
 import './ResultPage.scss';
+import {getMint} from "@solana/spl-token";
 
 interface ResultPageData {
 	result: BettingResultTypes;
@@ -90,7 +91,15 @@ export const ResultPage = () => {
 			day: '2-digit',
 		});
 
-		const reward = calculateReward(bet, betting);
+        let precision;
+        if (betting.token != null) {
+            const mint = await getMint(client.program.provider.connection, bettingData.token)
+            precision = 10 ** mint.decimals
+        } else {
+            precision = 1e9
+        }
+
+		const reward = calculateReward(bet, betting, precision);
 
 		const results = {
 			result: formattedResult,
@@ -122,14 +131,14 @@ export const ResultPage = () => {
 	const getTableContent = useCallback(
 		(results: ResultPageData): Array<Record<'title' | 'value', string>> => {
 			const table = [];
-	
+
 			if (results.result === BettingResultTypes.DRAW) {
 				table.push({
 					title: 'Your guess',
 					value: results.choice,
 				});
 			}
-	
+
 			if (results.result === BettingResultTypes.LOST || results.result === BettingResultTypes.WON) {
 				table.push(
 					{
@@ -138,12 +147,12 @@ export const ResultPage = () => {
 					}
 				);
 			}
-	
+
 			table.push({
 				title: 'Order time',
 				value: results.orderDate
 			});
-	
+
 			return table;
 		},
 		[]

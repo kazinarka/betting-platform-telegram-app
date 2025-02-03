@@ -58,26 +58,26 @@ export const extractBettingName = (betting: Betting) => betting.name.slice(0, be
  * @param betting - The overall betting details
  * @returns The calculated reward as a formatted string (e.g., "10.50") or `0` if the bet was lost
  */
-export const calculateReward = (bet: Bet, betting: Betting) => {
+export const calculateReward = (bet: Bet, betting: Betting, precision: number) => {
 	const result: BettingResultTypes =
 			normalizeBettingResult(betting.result, bet.choice);
 
 	if (result === BettingResultTypes.DRAW) {
-		return (Number(bet.amount) / 1e9).toFixed(2);
+		return (Number(bet.amount) / precision).toFixed(2);
 	}
 
 	if (result === BettingResultTypes.WON && bet.choice === 1) {
 		const betSharePercent = bet.amount / betting.leftTokenAmount;
 		const rewardAmount = betting.rightTokenAmount * betSharePercent;
 
-		return ((bet.amount + rewardAmount) / 1e9).toFixed(2);
+		return ((bet.amount + rewardAmount) / precision).toFixed(2);
 	}
 
 	if (result === BettingResultTypes.WON && bet.choice === 2) {
 		const betSharePercent = bet.amount / betting.rightTokenAmount;
 		const rewardAmount = betting.leftTokenAmount * betSharePercent;
 
-		return ((bet.amount + rewardAmount) / 1e9).toFixed(2);
+		return ((bet.amount + rewardAmount) / precision).toFixed(2);
 	}
 
 	return 0..toFixed(2);
